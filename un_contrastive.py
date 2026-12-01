@@ -53,6 +53,10 @@ Usage:
     uv run python un_contrastive.py --experiment contrastive_relu_adam   # just one
     uv run python un_contrastive.py --experiment contrastive_plus_history \\
         --stage1 contrastive_gelu_adam      # Stage 2 on top of a different Stage 1
+Every run is also logged to TensorBoard under runs/<experiment>/seed<seed>/: per-epoch
+training and validation loss, validation metrics, and the run's hyperparameters with its
+final scores (view with `uv run tensorboard --logdir runs`).
+
 Writes results/<experiment>.csv (per-epoch history, one block per seed),
 results/summary.csv (Stage 2 scores per seed, same columns as results/baselines.csv
 plus `seed`), results/retrieval.csv (Stage 1 retrieval per seed) and
@@ -68,12 +72,14 @@ import pandas as pd
 import torch
 import torch.nn.functional as F
 from torch import nn
+from torch.utils.tensorboard import SummaryWriter
 
 from comparison import EVAL_SPLITS, best_threshold, issue_rows, save, scores, subsets, target
 from embed_cache import load_embeddings
 from un_data import SEED, load_split, vote_records
 
 RESULTS = Path(__file__).parent / "results"
+RUNS = Path(__file__).parent / "runs"  # TensorBoard logs
 HISTORY_CODES = ["Y", "N", "A"]  # plus a fourth "no match" column
 SPLITS = ["train", *EVAL_SPLITS]
 
@@ -310,12 +316,14 @@ def retrieval(model, loss_fn, pairs, device):
 
 
 def train_contrastive(model, loss_fn, optimizer, pairs, epochs=300, patience=30,
-                      max_batch=256, device=None, log=print, log_every=25, seed=SEED):
+                      max_batch=256, device=None, log=print, log_every=25, seed=SEED,
+                      writer=None):
     """Stage 1 training loop. Returns (best model, per-epoch history DataFrame).
 
     Each epoch visits every training session once, in random order (one batch per
     session). Keeps the weights with the lowest val loss and stops after `patience`
-    epochs without improvement.
+    epochs without improvement. If a TensorBoard `writer` is given, each epoch's losses
+    and validation retrieval are logged to it.
     """
     device = device or pick_device()
     model.to(device)
@@ -338,6 +346,10 @@ def train_contrastive(model, loss_fn, optimizer, pairs, epochs=300, patience=30,
         val = retrieval(model, loss_fn, pairs["val"], device)
         history.append({"epoch": epoch, "train_loss": total / batches, "val_loss": val["loss"],
                         "val_top1": val["top1"], "val_top10": val["top10"]})
+        if writer is not None:
+            writer.add_scalars("loss", {"train": total / batches, "val": val["loss"]}, epoch)
+            writer.add_scalar("val/top1", val["top1"], epoch)
+            writer.add_scalar("val/top10", val["top10"], epoch)
         if epoch == 1 or epoch % log_every == 0:
             log(f"  epoch {epoch:3d}  train loss {total / batches:.3f}  val loss {val['loss']:.3f}"
                 f"  val top-1 {val['top1']:.3f}  top-10 {val['top10']:.3f}"
@@ -384,12 +396,13 @@ def predict(model, data, inputs, device, batch_size=8192):
 
 
 def train(model, loss_fn, optimizer, data, inputs, epochs=20, batch_size=1024,
-          patience=3, device=None, log=print, seed=SEED):
+          patience=3, device=None, log=print, seed=SEED, writer=None):
     """Stage 2 training loop. Returns (best model, per-epoch history DataFrame).
 
     Each epoch: one pass over shuffled training votes, then val loss and val macro-F1
     (threshold tuned on val). Keeps the weights from the best val macro-F1 epoch and
-    stops after `patience` epochs without improvement.
+    stops after `patience` epochs without improvement. If a TensorBoard `writer` is given,
+    each epoch's losses, validation macro-F1 and threshold are logged to it.
     """
     device = device or pick_device()
     model.to(device)
@@ -419,6 +432,10 @@ def train(model, loss_fn, optimizer, data, inputs, epochs=20, batch_size=1024,
         history.append({"epoch": epoch, "train_loss": total / n, "val_loss": val_loss,
                         "val_macro_f1": f1, "threshold": threshold,
                         "seconds": round(time.time() - t0, 1)})
+        if writer is not None:
+            writer.add_scalars("loss", {"train": total / n, "val": val_loss}, epoch)
+            writer.add_scalar("val/macro_f1", f1, epoch)
+            writer.add_scalar("val/threshold", threshold, epoch)
         log(f"  epoch {epoch:2d}  train loss {total / n:.4f}  val loss {val_loss:.4f}"
             f"  val macro-F1 {f1:.3f}  ({time.time() - t0:.0f}s)")
 
@@ -480,16 +497,42 @@ def hybrid_decisions(data, p_history, t_history, p_speech):
 
 # ---------------------------------------------------------------- run
 
+def tensorboard_writer(name, seed):
+    """SummaryWriter for one run, at runs/<experiment>/seed<seed>/ (replacing an older log)."""
+    log_dir = RUNS / name / f"seed{seed}"
+    if log_dir.exists():
+        for f in log_dir.rglob("events.out.tfevents.*"):
+            f.unlink()
+    return SummaryWriter(log_dir=str(log_dir))
+
+
+def optimizer_hparams(optimizer):
+    """Optimizer name, learning rate and momentum (if any), for TensorBoard's HPARAMS tab."""
+    group = optimizer.param_groups[0]
+    out = {"optimizer": type(optimizer).__name__, "lr": group["lr"]}
+    if group.get("momentum"):
+        out["momentum"] = group["momentum"]
+    return out
+
+
 def run_stage1(name, pairs, device, epochs, patience, seed):
     print(f"running {name}  (Stage 1, contrastive, seed {seed})")
     torch.manual_seed(seed)
     t0 = time.time()
     model, loss_fn, optimizer = STAGE1[name](pairs["train"].S.shape[1], pairs["train"].V.shape[1])
+    writer = tensorboard_writer(name, seed)
     model, hist = train_contrastive(model, loss_fn, optimizer, pairs, epochs, patience,
-                                    device=device, seed=seed)
+                                    device=device, seed=seed, writer=writer)
     rows = [{"experiment": name, "seed": seed, "split": s,
              **retrieval(model, loss_fn, pairs[s], device),
              "epochs": len(hist), "seconds": round(time.time() - t0, 1)} for s in EVAL_SPLITS]
+    test = next(r for r in rows if r["split"] == "test")
+    hparams = {"experiment": name, "stage": 1, "seed": seed, **optimizer_hparams(optimizer),
+               "temperature": model.temperature, "max_epochs": epochs, "patience": patience}
+    writer.add_hparams(hparams, {"hparam/test_top1": test["top1"],
+                                 "hparam/test_top10": test["top10"],
+                                 "hparam/epochs_trained": len(hist)}, run_name=".")
+    writer.close()
     return model, hist.assign(seed=seed), rows
 
 
@@ -538,11 +581,22 @@ def run(names, epochs=20, batch_size=1024, patience=3, device=None,
                 torch.manual_seed(seed)
                 t0 = time.time()
                 model, loss_fn, optimizer = fn(input_dim(data["train"], inputs))
+                writer = tensorboard_writer(name, seed)
                 model, hist = train(model, loss_fn, optimizer, data, inputs, epochs,
-                                    batch_size, patience, device, seed=seed)
+                                    batch_size, patience, device, seed=seed, writer=writer)
                 log_history(name, hist.assign(seed=seed))
                 probs = {s: predict(model, data[s], inputs, device) for s in EVAL_SPLITS}
                 decisions, threshold = decide(probs, data)
+                y_test = data["test"].y.numpy()
+                test_f1 = scores(y_test, decisions["test"].astype(float), 0.5)["macro_f1"]
+                hparams = {"experiment": name, "stage": 2, "seed": seed,
+                           "inputs": "+".join(inputs), **optimizer_hparams(optimizer),
+                           "batch_size": batch_size, "max_epochs": epochs,
+                           "patience": patience}
+                writer.add_hparams(hparams, {"hparam/test_macro_f1": test_f1,
+                                             "hparam/val_threshold": threshold,
+                                             "hparam/epochs_trained": len(hist)}, run_name=".")
+                writer.close()
                 decided[name] = (decisions, threshold, time.time() - t0, probs)
             return decided[name]
 
