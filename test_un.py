@@ -16,7 +16,7 @@ import plots
 from comparison import EVAL_SPLITS, issue_rows, always_yes, best_threshold, last_session_vote, scores, target
 from embed_cache import DEFAULT_MODEL, cache_dir, chunk_text, load_embeddings
 from un_contrastive import (EXPERIMENTS, HYBRIDS, STAGE1, hybrid_decisions, mean_std, PairData, clip_logits, clip_loss, history_onehot,
-                            retrieval, train, train_contrastive)
+                            optimizer_hparams, retrieval, train, train_contrastive)
 from un_data import (ISSUES, OUT, TEST_START, VAL_START, VOTE_RECORD_GROUPS, load_processed,
                      load_split, vote_records)
 
@@ -258,6 +258,55 @@ class _TinyPairs:
         yield from self.sessions
 
 
+def _logged_tags(log_dir):
+    from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
+    tags = set()
+    for d in {f.parent for f in log_dir.rglob("events.out.tfevents.*")}:
+        acc = EventAccumulator(str(d))
+        acc.Reload()
+        tags |= set(acc.Tags()["scalars"])
+    return tags
+
+
+def test_train_logs_every_epoch_to_tensorboard(tmp_path):
+    from torch.utils.tensorboard import SummaryWriter
+    data = {"train": _TinySplit(500, 0), "val": _TinySplit(200, 1)}
+    model, loss_fn, optimizer = EXPERIMENTS["probe_no_contrastive"][0](6)
+    writer = SummaryWriter(log_dir=str(tmp_path))
+    train(model, loss_fn, optimizer, data, inputs=None, epochs=2, batch_size=64,
+          device=torch.device("cpu"), log=lambda *_: None, writer=writer)
+    writer.close()
+    assert {"loss", "val/macro_f1", "val/threshold"} <= _logged_tags(tmp_path)
+    assert {d.name for d in tmp_path.iterdir() if d.is_dir()} == {"loss_train", "loss_val"}
+
+
+def test_train_contrastive_logs_retrieval_to_tensorboard(tmp_path):
+    from torch.utils.tensorboard import SummaryWriter
+    pairs = {"train": _TinyPairs(0), "val": _TinyPairs(1)}
+    model, loss_fn, optimizer = STAGE1["contrastive_relu_adam"](16, 24)
+    writer = SummaryWriter(log_dir=str(tmp_path))
+    train_contrastive(model, loss_fn, optimizer, pairs, epochs=2, patience=2,
+                      device=torch.device("cpu"), log=lambda *_: None, writer=writer)
+    writer.close()
+    assert {"val/top1", "val/top10"} <= _logged_tags(tmp_path)
+
+
+def test_optimizer_hparams_records_name_lr_and_momentum():
+    _, _, adam = STAGE1["contrastive_relu_adam"](16, 24)
+    _, _, sgd = STAGE1["contrastive_relu_sgd"](16, 24)
+    assert optimizer_hparams(adam) == {"optimizer": "Adam", "lr": 1e-3}
+    assert optimizer_hparams(sgd) == {"optimizer": "SGD", "lr": 0.05, "momentum": 0.9}
+
+
+def test_reproduce_runs_the_pipeline_in_order():
+    import reproduce
+    scripts = [args[0] for _, args in reproduce.steps("cpu", 5, skip_tests=False)]
+    assert scripts == ["un_data.py", "embed_cache.py", "comparison.py", "un_contrastive.py",
+                       "plots.py", "-m"]
+    train_step = reproduce.steps("cpu", 5, skip_tests=True)[3][1]
+    assert train_step == ["un_contrastive.py", "--seeds", "5", "--device", "cpu"]
+
+
 def test_train_contrastive_beats_chance():
     pairs = {"train": _TinyPairs(0), "val": _TinyPairs(1)}
     model, loss_fn, optimizer = STAGE1["contrastive_relu_adam"](16, 24)
@@ -427,6 +476,7 @@ def test_non_english_passages_are_tagged_from_their_translation():
 # ---------------------------------------------------------------- audio across sessions
 
 def test_floor_audio_urls_and_clip_helpers():
+    pytest.importorskip("pycountry", reason="needs the audio extra: uv sync --extra audio")
     import audio_sessions as S
     assert S.iso2("USA") == "US" and S.iso2("GBR") == "GB"
     assert S.audio_url(70, 2015, "US").endswith("/mp3/ga/2015/70_US_FL.mp3")
