@@ -1,0 +1,25 @@
+speech_id,country,detected_language,share_of_clips
+AGO_80,Angola,not en (cached),
+BRN_80,Brunei Darussalam,ms,1.0
+CPV_80,Cabo Verde,pt,1.0
+CHN_80,China,zh,1.0
+CUB_80,Cuba,es,1.0
+GEO_80,Georgia,ka,1.0
+GRD_80,Grenada,ms,1.0
+GNB_80,Guinea-Bissau,pt,0.6666666666666666
+ISL_80,Iceland,is,1.0
+MWI_80,Malawi,sw,1.0
+MYS_80,Malaysia,ms,1.0
+MNG_80,Mongolia,hy,1.0
+NLD_80,Netherlands (Kingdom of the),nl,0.6666666666666666
+NIC_80,Nicaragua,es,1.0
+POL_80,Poland,pl,1.0
+QAT_80,Qatar,ar,1.0
+KOR_80,Republic of Korea,ko,1.0
+LKA_80,Sri Lanka,si,1.0
+TKM_80,Turkmenistan,ru,1.0
+UZB_80,Uzbekistan,tr,0.6666666666666666
+VNM_80,Viet Nam,vi,1.0
+ZWE_80,Zimbabwe,sw,0.6666666666666666
+IRN_80,Iran (Islamic Republic of),fa,1.0
+SYR_80,Syrian Arab Republic,ar,1.0

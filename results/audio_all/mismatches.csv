@@ -1,0 +1,46 @@
+speech_id,country,start,end,gap,z_text_valence,z_valence,z_arousal,text,kind
+IRN_80,Iran (Islamic Republic of),0.11,53.32,6.288,3.605,-2.683,-3.112,موسیقی برسید موسیقی بیشتر بیشتر برای سول,words more positive than voice
+FRA_80,France,168.7,176.36,5.655,0.234,-5.421,-1.08,Nous étions 51 à San Francisco et ce sont désormais 193 Etats membres qui siègent dans cette Assemblée.,words more positive than voice
+MNG_80,Mongolia,153.4,161.8,5.122,4.508,-0.614,-0.496,энэгтайвэн хүгжилд өвшэл хүнэй өрхэйн төлөөх элүү сайхан эрээдүү хэмэйн тодвхээлс нэг бид тадархан дэмжэж байна.,words more positive than voice
+PER_80,Peru,995.06,1000.92,4.883,0.134,-4.749,0.733,Y que hoy debe ingresar a un proceso de adecuación frente a las nuevas amenazas.,words more positive than voice
+ARG_80,Argentina,874.77,880.13,4.763,0.546,-4.217,-2.619,"Cuatro, principio de simplificación y racionalización normativa.",words more positive than voice
+MNG_80,Mongolia,795.17,802.61,4.664,1.844,-2.82,-0.639,Эрх үрлтүүүң өрлтүүүң өрлтүүүүйді. Монголчүүүд бид хоруад мінділсін сагаса өхлэн мөрин дэлтәр өсөң төрнэж.,words more positive than voice
+COG_80,Congo,224.18,232.64,4.451,0.236,-4.215,1.206,L'Organisation des Nations Unies a été fondée sur le socle de deux principes majeurs.,words more positive than voice
+VNM_80,Viet Nam,194.58,199.76,4.416,0.564,-3.853,2.017,"Hơn ai hết, Việt Nam thấu hiểu giá trị sâu sắc của hòa bình.",words more positive than voice
+TCD_80,Chad,970.56,976.72,4.328,1.2,-3.128,1.507,"Dans le concert des nations, chaque État est une note singulière qui enrichit l'harmonie mondiale.",words more positive than voice
+POL_80,Poland,296.5,303.5,4.29,1.696,-2.595,-0.985,"Myślę, szanowni państwo, że to właściwie ostatni moment na podjęcie konkretnych działań.",words more positive than voice
+PRK_80,Democratic People’s Republic of Korea,699.17,710.73,4.274,0.661,-3.612,-0.306,우리 국무위원장 정지 시정 방침은 우리 국법이며 우리는 국법을 철저히 수호할 것입니다.,words more positive than voice
+BIH_80,Bosnia and Herzegovina,123.38,130.28,4.163,1.273,-2.889,-0.454,"Želio bih vjerovati da svi dijelimo isto pozitivno mišljenje, da moramo zaštititi mir u svakom dijelu svijeta.",words more positive than voice
+LAO_80,Lao People’s Democratic Republic,30.43,36.43,4.002,2.562,-1.44,-3.759,Thank you. Thank you. Thank you. Thank you.,words more positive than voice
+COL_80,Colombia,1730.11,1750.47,3.981,3.105,-0.876,0.846,naciones unidas se tiene que volver y transformar en una humanidad unida aunque diversa está apareciendo un nuevo sujeto político en la historia humana y es importante y me parece espectacular y es que superamos,words more positive than voice
+URY_80,Uruguay,429.72,436.52,3.978,-0.097,-4.075,1.04,Es cierto que toda nación tiene el derecho a un territorio y a un gobierno propios.,words more positive than voice
+KOR_80,Republic of Korea,950.76,959.72,-4.898,-2.259,2.639,0.788,취임 직후 대북전단 살포와 대북방송 중단 등의 조치를 선제적으로 취한 것도 같은 이유입니다.,voice more positive than words
+TUR_80,Türkiye,342.2,351.1,-4.564,-1.178,3.386,1.139,2025 yılında böyle bir gaddarlığın makul bir sebebi olabilir mi?,voice more positive than words
+CIV_80,Côte d’Ivoire,226.96,237.16,-4.456,-3.398,1.058,-1.505,Elles se sont également efforcées de maintenir depuis huit décennies notre planète à l'abri d'un nouveau conflit mondial et de tout recours à l'arme nucléaire.,voice more positive than words
+GAB_80,Gabon,850.44,860.2,-4.317,0.624,4.941,3.794,Je vous remercie. Je vous remercie.,voice more positive than words
+RUS_80,Russian Federation,327.86,337.5,-4.274,-1.575,2.699,0.819,"Считаем такую политику неприемлемой, а все манипуляции для восстановления анти-иранских санкций ООН, как и сами эти санкции, незаконны.",voice more positive than words
+TUN_80,Tunisia,499.83,523.69,-4.264,-2.117,2.148,2.258,في الأرض الفلسطينية المحتلة بأسرع ما يمكن وأن جميع الدول الأعضاء في الأمم المتحدة ملزمة بعدم الاعتراف بشرعية هذا الوضع الناشئ عن الوجود غير القانوني وبعدم تقديم العون أو المساعدة في الحفاظ على هذا الوضع واستمراره وأنه على الأمم المتحدة بأجهزتها الرئيسية,voice more positive than words
+KWT_80,Kuwait,799.67,821.85,-4.05,-1.86,2.19,1.28,معظمهم من الأطفال والنساء وانتهاج القوة القائمة بالاحتلال سياثة التجويع كأدات حرب ما هو إلا تطبيق مرئي للإبادة الجماعية وقد وصلنا إلى ما نحن عليه نتيجة لازواجية المعايير في تطبيق القانون الدولي ولا يمكن الدعوة إلى احترام القانون الدولي في مكان,voice more positive than words
+BHR_80,Bahrain,366.38,386.9,-4.026,-2.458,1.567,0.908,وقد أدانت الهجوم الإسرائيلي على دولة قطر الشقيقة التي طالما قامت بدورٍ مشهودٍ في الوساطة بالشراكة مع جمهورية مصر العربية والولايات المتحدة الأمريكية للتوصل إلى اتفاقٍ دائمٍ لوقف اطلاق النار في قطاع غزة,voice more positive than words
+MCO_80,Monaco,217.61,225.41,-4.011,-2.207,1.804,0.699,"À cet égard, la Présidente de Monaco condamne fermement la guerre d'agression qui frappe l'Ukraine et les souffrances qu'elle afflige aux populations civiles.",voice more positive than words
+MOZ_80,Mozambique,889.75,909.85,-3.954,-2.007,1.947,1.21,"Do mesmo modo, reafirmamos a nossa firma oposição às medidas coercivas unilaterais que continuam a punir povos inteiros de Cuba a Venezuela, do Zimbábue a outros países em clara violação",voice more positive than words
+JPN_80,Japan,372.94,387.38,-3.883,-1.302,2.581,-0.074,アンポリ決議は拒否権で採択されず、即時撤退をロシアに求める総会決議は採択されても、履行されていない。,voice more positive than words
+BDI_80,Burundi,359.25,364.61,-3.874,-1.738,2.136,-2.039,"Cependant, le rapporteur spécial ne semble pas remarquer ses avancées.",voice more positive than words
+KWT_80,Kuwait,906.63,927.97,-3.855,-2.1,1.755,-0.136,الذي تطلع به تأمين الاحتياجات الأساسية للملايين من اللاجئين الفلسطينيين وتجدد رفضها القاطع لسياسة الاستيطان والتهجير القسري التي تنتهجها القوة القائمة بالاحتلال مشيدين على ضرورة اخذ خطوات لتحمل اسرائيل القوة القائمة بالاحتلال,voice more positive than words
+BHR_80,Bahrain,92.24,113.82,-3.829,-2.597,1.232,-0.475,بما في ذلك التوترات الجيوسياسية والنزاعات المسلحة وتغير المناخ والأزمات السياسية والاقتصادية الكبرى التي تسفر جميعها عن تداعيات إنسانية وخيمة، وتطلب هذا الوضع جهداً جماعياً لتعزيز التضامن الدولي,voice more positive than words
+NER_80,Niger,797.23,804.23,-3.801,-1.496,2.305,1.371,Les Nigériens n'ont jamais oublié la violence particulièrement innue qui a caractérisé l'occupation coloniale.,voice more positive than words
+BGD_80,Bangladesh,1324.69,1354.69,-1.796,-0.139,1.658,4.313,জে খুদ্রাং কের অঠ্ষো বরাদ্ধ হে থাকে তাও কাগজে কলমে দেখান হচ্ছে বহুগন হিশে এটি সমপুন্ন অগ্রহন জগ্য়ো আমাদে সনতা,"neutral words, most intense delivery"
+THA_80,Thailand,421.32,434.44,-1.164,0.109,1.273,3.602,We cannot move away from one another. We are part of the same ASEAN family.,"neutral words, most intense delivery"
+NER_80,Niger,24.36,44.59,-2.104,0.332,2.436,3.417,"The Assembly is the name of Allah, and the name of Allah, and the name of Allah.","neutral words, most intense delivery"
+SVN_80,Slovenia,918.46,929.96,0.539,-0.152,-0.69,3.079,"We must stop the genocide in Gaza. There are no excuses anymore. None. Ladies and gentlemen, thank you very much.","neutral words, most intense delivery"
+LUX_80,Luxembourg,120.27,131.27,-1.121,0.329,1.45,2.93,"These ideas go hand in hand. Peace, justice, freedom, dignity, human rights, international law.","neutral words, most intense delivery"
+USA_80,United States of America,2426.46,2432.52,0.762,0.307,-0.455,2.903,"It's climate change. Because if it goes higher or lower, whatever the hell happens, there's climate change.","neutral words, most intense delivery"
+HTI_80,Haiti,1062.65,1069.23,0.014,0.349,0.334,2.881,"Nous devons bâtir la paix en Haïti, pour la Caraïbe, pour les Amériques, pour l'humanité entière.","neutral words, most intense delivery"
+NGA_80,Nigeria,291.26,297.53,-1.81,0.333,2.143,2.834,This should take place.,"neutral words, most intense delivery"
+LVA_80,Latvia,474.3,483.06,-0.349,0.063,0.411,2.823,"Distinguished delegates, we must do everything in our power to protect the most vulnerable people, especially women and children.","neutral words, most intense delivery"
+BLZ_80,Belize,1060.9,1070.1,2.289,0.067,-2.223,2.672,"Though our territory is contested, we remain firm, not belligerent, tested, but not subdued.","neutral words, most intense delivery"
+MOZ_80,Mozambique,989.52,999.82,-2.503,-0.355,2.148,2.66,"Somos povos distintos, mas partilhamos a mesma terra. Professamos credos diferentes, mas todos esperamos a mesma dignidade.","neutral words, most intense delivery"
+ATG_80,Antigua and Barbuda,884.11,894.11,0.847,-0.223,-1.071,2.629,"Remind everyone that our hemisphere should be respected as a zone of peace, not a theater of military conflict.","neutral words, most intense delivery"
+MDV_80,Maldives,286.5,294.32,0.612,0.242,-0.37,2.566,These are the images that you simply cannot forget and move past.,"neutral words, most intense delivery"
+TLS_80,Timor-Leste,44.7,50.66,-1.215,0.068,1.283,2.529,É um passo importante para corrigir o histórico desequilíbrio de gênero na liderança desta organização.,"neutral words, most intense delivery"
+ESP_80,Spain,1005.54,1015.1,-1.141,0.462,1.603,2.461,Nuestro país ostenta hasta finales de 2026 la Secretaría Pro Tempo de la Comunidad Iberoamericana de Naciones y Madrid acogerá la próxima Cumbre Iberoamericana.,"neutral words, most intense delivery"

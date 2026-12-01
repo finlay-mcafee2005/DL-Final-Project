@@ -1,0 +1,46 @@
+speech_id,country,start,end,gap,z_text_valence,z_valence,z_arousal,text,kind
+GMB_80,Gambia (Republic of The),434.39,444.15,3.401,0.991,-2.41,-0.535,We must equally continue to foster resilience and growth for the realization of inclusive development and shared prosperity for all.,words more positive than voice
+UGA_80,Uganda,164.25,175.25,3.331,0.701,-2.629,-1.752,We are equally committed to first tracking the achievements of the 2030 Agenda on Sustainable Development and implementation of the Pact for the Future.,words more positive than voice
+BEL_80,Belgium,325.75,333.91,3.247,1.208,-2.039,1.45,It has enabled medical breakthroughs that defeated once devastating diseases. Free and fair trade is the way forward.,words more positive than voice
+BWA_80,Botswana,206.36,213.16,3.098,1.068,-2.03,-0.015,"For decades, this resource has financed schools, hospitals, and infrastructure.",words more positive than voice
+EST_80,Estonia,995.7,1000.7,3.093,1.006,-2.087,-1.836,We learn from mistakes. We get up and we'll do better.,words more positive than voice
+ATG_80,Antigua and Barbuda,998.47,1003.51,3.008,1.287,-1.722,-0.82,Mental health is not a curse. It is a solvable challenge.,words more positive than voice
+TUV_80,Tuvalu,15.1,42.57,2.919,0.972,-1.947,-7.153,"Mr. President, His Excellency is a distinguished delegate.",words more positive than voice
+FJI_80,Fiji,409.74,433.9,2.841,1.052,-1.789,0.335,"felt and seen today. It is our expectation that the Ocean of Peace Declaration is seen as a platform that spurs on the evolution of our region's long-standing commitment to peace and prosperity. Much has been said in this forum about conflict during the past eight years, including those raging today.",words more positive than voice
+ISR_80,Israel,775.31,781.31,2.837,2.081,-0.756,1.817,We will not falter and we will not rest until we bring all of you home.,words more positive than voice
+KNA_80,Saint Kitts and Nevis,603.71,608.83,2.732,1.15,-1.582,0.354,"By empowering women and girls, we are not only advancing fairness.",words more positive than voice
+UGA_80,Uganda,726.25,734.25,2.698,0.889,-1.81,-0.701,It remains indispensable. It would be impossible to imagine the world today without the United Nations.,words more positive than voice
+UKR_80,Ukraine,535.9,540.9,2.664,1.594,-1.07,-0.404,Now even simple drones can fly thousands of kilometers.,words more positive than voice
+NOR_80,Norway,577.93,584.69,2.663,0.797,-1.866,-0.064,"They are our best hope for a world that rejects injustice, inequality, violence, and brutality.",words more positive than voice
+ISR_80,Israel,2217.99,2224.99,2.62,2.095,-0.526,-0.603,We have fought together. We've bled together. We built our lives together.,words more positive than voice
+JAM_80,Jamaica,605.06,614.06,2.579,1.002,-1.577,0.138,Jamaica has made significant progress in tackling gangs and reducing our homicide rate by more than 50 percent in recent years.,words more positive than voice
+NPL_80,Nepal,773.84,780.16,-3.765,-0.004,3.761,0.369,"Third, accelerating the implementations of the 2030 agenda is critical.",voice more positive than words
+KEN_80,Kenya,1573.79,1580.91,-3.228,-1.512,1.716,2.195,It also undermines the very credibility of the United Nations – this organization.,voice more positive than words
+KIR_80,Kiribati,585.44,606.16,-3.173,-3.403,-0.23,1.855,"and ecosystems. IOU fishing courses over US 600 million dollars annual loss, a moral and economic injustice that could fund universal child care. Guided by the 2050",voice more positive than words
+KNA_80,Saint Kitts and Nevis,890.01,899.79,-3.16,-1.884,1.276,-0.786,This moral inversion must be corrected.,voice more positive than words
+GMB_80,Gambia (Republic of The),1213.49,1219.37,-3.069,-2.265,0.805,0.79,The situation significantly contributed to the dismal attainment of only 17 percent of the SDGs.,voice more positive than words
+ZMB_80,Zambia,34.24,39.72,-2.988,-0.252,2.736,-0.969,"Your Excellency Mr. Antonio Gutierrez, Secretary General of the United Nations.",voice more positive than words
+KEN_80,Kenya,693.86,702.04,-2.96,-1.489,1.472,-0.409,"It has been underfunded, and equipped, and operated below 40 percent of its authorized personnel strength.",voice more positive than words
+TON_80,Tonga,461.41,471.41,-2.888,-1.604,1.284,1.208,"Mr. President, last month Tonga concluded her membership of the 35th Pacific Islands Forum leaders' meeting.",voice more positive than words
+GMB_80,Gambia (Republic of The),1099.01,1107.33,-2.852,-2.231,0.621,0.791,"The embargo continues to inflict on new hardship and economic devastation, occasioning substantial challenges for the government and people of Cuba.",voice more positive than words
+KNA_80,Saint Kitts and Nevis,792.97,806.17,-2.778,-1.383,1.395,-0.389,"The mission of the United Nations, therefore, peace, development, and human rights is not advanced by preserving an architecture that perpetuates fragility.",voice more positive than words
+IDN_80,Indonesia,405.39,411.39,-2.728,-0.162,2.566,0.301,"Excellencies took into this, warned.",voice more positive than words
+PNG_80,Papua New Guinea,551.04,557.04,-2.723,-2.343,0.38,0.318,"Our worst waters, part of the great Pacific waters, are big carbon sink.",voice more positive than words
+PNG_80,Papua New Guinea,719.38,728.38,-2.721,-1.56,1.161,1.309,Someone producing those excess carbon out there must assist me preserving my forests or our forests for the upkeep of our planet.,voice more positive than words
+THA_80,Thailand,1084.54,1091.14,-2.708,-1.695,1.013,0.094,Each unfulfilled pledge erodes the credibility and weakened global trust.,voice more positive than words
+ISR_80,Israel,56.31,64.78,-2.704,0.753,3.458,2.589,Please order in the hall.,voice more positive than words
+SWZ_80,Eswatini,21.4,53.45,-0.852,0.103,0.955,3.876,"Your Excellency, Madam President of the General Assembly,","neutral words, most intense delivery"
+THA_80,Thailand,421.32,434.44,-1.234,0.039,1.273,3.602,We cannot move away from one another. We are part of the same ASEAN family.,"neutral words, most intense delivery"
+NGA_80,Nigeria,291.26,297.53,-2.253,-0.11,2.143,2.834,This should take place.,"neutral words, most intense delivery"
+IDN_80,Indonesia,1080.46,1092.46,0.624,-0.342,-0.966,2.771,"this sense of oppression will unite into a strong force that will overcome this oppression, that will overcome this injustice.","neutral words, most intense delivery"
+BLZ_80,Belize,1060.9,1070.1,2.485,0.262,-2.223,2.672,"Though our territory is contested, we remain firm, not belligerent, tested, but not subdued.","neutral words, most intense delivery"
+ATG_80,Antigua and Barbuda,884.11,894.11,1.436,0.365,-1.071,2.629,"Remind everyone that our hemisphere should be respected as a zone of peace, not a theater of military conflict.","neutral words, most intense delivery"
+KNA_80,Saint Kitts and Nevis,1362.35,1369.03,0.679,-0.152,-0.831,2.499,We must help rebuild hospitals so that mothers are treated rather than traumatized.,"neutral words, most intense delivery"
+ROU_80,Romania,275.21,283.49,0.631,0.226,-0.406,2.364,"We, the United Nations, must act with the conviction that the just and lasting peace in Ukraine is in everybody's interest.","neutral words, most intense delivery"
+NPL_80,Nepal,350.03,356.43,-1.768,-0.221,1.547,2.296,And this year marks 70 years since Nepal joined the United Nations.,"neutral words, most intense delivery"
+SRB_80,Serbia,377.9,388.9,-1.822,-0.39,1.432,2.291,"In the era of social networks, in the era of freedom, we have reached the point of the biggest unfreedoms and unambiguous limiting of freedoms of the others.","neutral words, most intense delivery"
+ETH_80,Ethiopia,9.0,15.0,-1.445,-0.23,1.214,2.281,I would like to ask that you come to the Excellency House to invite the members of the Assembly.,"neutral words, most intense delivery"
+RWA_80,Rwanda,551.82,558.02,-1.251,0.046,1.297,2.19,"In June this year, Rwanda and the DRC signed a peace agreement in Washington.","neutral words, most intense delivery"
+HRV_80,Croatia,491.6,504.1,-0.48,0.332,0.812,2.171,Peace and security are inseparable from development and human rights. The founders of the United Nations acknowledge this when they place these three pillars at the heart of the organization.,"neutral words, most intense delivery"
+NPL_80,Nepal,83.04,89.36,-1.024,-0.468,0.556,2.152,"Madam President, first let me share about the recent political developments in Nepal.","neutral words, most intense delivery"
+SLB_80,Solomon Islands,1267.49,1277.49,-0.249,-0.195,0.054,2.131,"These are new and emerging issues we cannot ignore. Madam President, Solomon Islands reiterates its call for an elevated UN presence.","neutral words, most intense delivery"

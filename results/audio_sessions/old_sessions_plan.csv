@@ -1,0 +1,382 @@
+speech_id,iso3,session,statement_language,neighbour_language,channel_language,language_source,url
+AFG_68,AFG,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_AF_en.mp3
+AGO_68,AGO,68,,pt,,"skipped: statement None, 2015-17 language pt",
+ALB_68,ALB,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_AL_en.mp3
+AND_68,AND,68,,ca,,"skipped: statement None, 2015-17 language ca",
+ARE_68,ARE,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_AE_ar.mp3
+ARG_68,ARG,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_AR_es.mp3
+ARM_68,ARM,68,,hy,,"skipped: statement None, 2015-17 language hy",
+ATG_68,ATG,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_AG_en.mp3
+AUS_68,AUS,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_AU_en.mp3
+AUT_68,AUT,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_AT_en.mp3
+AZE_68,AZE,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_AZ_en.mp3
+BDI_68,BDI,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_BI_fr.mp3
+BEL_68,BEL,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_BE_fr.mp3
+BEN_68,BEN,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_BJ_fr.mp3
+BFA_68,BFA,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_BF_fr.mp3
+BGD_68,BGD,68,,bn,,"skipped: statement None, 2015-17 language bn",
+BGR_68,BGR,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_BG_en.mp3
+BHR_68,BHR,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_BH_ar.mp3
+BHS_68,BHS,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_BS_en.mp3
+BIH_68,BIH,68,,bs,,"skipped: statement None, 2015-17 language bs",
+BLR_68,BLR,68,,ru,ru,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ru/68_BY_ru.mp3
+BLZ_68,BLZ,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_BZ_en.mp3
+BOL_68,BOL,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_BO_es.mp3
+BRA_68,BRA,68,,pt,,"skipped: statement None, 2015-17 language pt",
+BRB_68,BRB,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_BB_en.mp3
+BRN_68,BRN,68,,ms,,"skipped: statement None, 2015-17 language ms",
+BTN_68,BTN,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_BT_en.mp3
+BWA_68,BWA,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_BW_en.mp3
+CAF_68,CAF,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_CF_fr.mp3
+CAN_68,CAN,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_CA_en.mp3
+CHE_68,CHE,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_CH_fr.mp3
+CHL_68,CHL,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_CL_es.mp3
+CHN_68,CHN,68,,zh,zh,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/zh/68_CN_zh.mp3
+CIV_68,CIV,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_CI_fr.mp3
+CMR_68,CMR,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_CM_fr.mp3
+COD_68,COD,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_CD_fr.mp3
+COG_68,COG,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_CG_fr.mp3
+COL_68,COL,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_CO_es.mp3
+COM_68,COM,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_KM_fr.mp3
+CPV_68,CPV,68,,pt,,"skipped: statement None, 2015-17 language pt",
+CRI_68,CRI,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_CR_es.mp3
+CUB_68,CUB,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_CU_es.mp3
+CYP_68,CYP,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_CY_en.mp3
+CZE_68,CZE,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_CZ_en.mp3
+DEU_68,DEU,68,,de,,"skipped: statement None, 2015-17 language de",
+DMA_68,DMA,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_DM_en.mp3
+DNK_68,DNK,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_DK_en.mp3
+DOM_68,DOM,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_DO_es.mp3
+DZA_68,DZA,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_DZ_ar.mp3
+ECU_68,ECU,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_EC_es.mp3
+EGY_68,EGY,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_EG_ar.mp3
+ERI_68,ERI,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_ER_en.mp3
+ESP_68,ESP,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_ES_es.mp3
+EST_68,EST,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_EE_en.mp3
+ETH_68,ETH,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_ET_en.mp3
+FIN_68,FIN,68,,fi,,"skipped: statement None, 2015-17 language fi",
+FJI_68,FJI,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_FJ_en.mp3
+FRA_68,FRA,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_FR_fr.mp3
+FSM_68,FSM,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_FM_en.mp3
+GAB_68,GAB,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_GA_fr.mp3
+GBR_68,GBR,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_GB_en.mp3
+GEO_68,GEO,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_GE_en.mp3
+GHA_68,GHA,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_GH_en.mp3
+GIN_68,GIN,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_GN_fr.mp3
+GMB_68,GMB,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_GM_en.mp3
+GNB_68,GNB,68,,pt,,"skipped: statement None, 2015-17 language pt",
+GNQ_68,GNQ,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_GQ_es.mp3
+GRC_68,GRC,68,,el,,"skipped: statement None, 2015-17 language el",
+GRD_68,GRD,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_GD_en.mp3
+GTM_68,GTM,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_GT_es.mp3
+GUY_68,GUY,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_GY_en.mp3
+HND_68,HND,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_HN_es.mp3
+HRV_68,HRV,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_HR_en.mp3
+HTI_68,HTI,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_HT_fr.mp3
+HUN_68,HUN,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_HU_en.mp3
+IDN_68,IDN,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_ID_en.mp3
+IND_68,IND,68,,hi,,"skipped: statement None, 2015-17 language hi",
+IRL_68,IRL,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_IE_en.mp3
+IRN_68,IRN,68,,fa,,"skipped: statement None, 2015-17 language fa",
+IRQ_68,IRQ,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_IQ_ar.mp3
+ISL_68,ISL,68,,is,,"skipped: statement None, 2015-17 language is",
+ISR_68,ISR,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_IL_en.mp3
+ITA_68,ITA,68,,it,,"skipped: statement None, 2015-17 language it",
+JAM_68,JAM,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_JM_en.mp3
+JOR_68,JOR,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_JO_en.mp3
+JPN_68,JPN,68,,ja,,"skipped: statement None, 2015-17 language ja",
+KAZ_68,KAZ,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_KZ_en.mp3
+KGZ_68,KGZ,68,,ru,ru,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ru/68_KG_ru.mp3
+KHM_68,KHM,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_KH_en.mp3
+KIR_68,KIR,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_KI_en.mp3
+KNA_68,KNA,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_KN_en.mp3
+KOR_68,KOR,68,,ko,,"skipped: statement None, 2015-17 language ko",
+KWT_68,KWT,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_KW_ar.mp3
+LAO_68,LAO,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_LA_en.mp3
+LBN_68,LBN,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_LB_ar.mp3
+LBR_68,LBR,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_LR_en.mp3
+LBY_68,LBY,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_LY_ar.mp3
+LCA_68,LCA,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_LC_en.mp3
+LIE_68,LIE,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_LI_en.mp3
+LKA_68,LKA,68,,si,,"skipped: statement None, 2015-17 language si",
+LSO_68,LSO,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_LS_en.mp3
+LTU_68,LTU,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_LT_en.mp3
+LUX_68,LUX,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_LU_fr.mp3
+LVA_68,LVA,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_LV_en.mp3
+MAR_68,MAR,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_MA_ar.mp3
+MCO_68,MCO,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_MC_fr.mp3
+MDA_68,MDA,68,,ro,,"skipped: statement None, 2015-17 language ro",
+MDG_68,MDG,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_MG_fr.mp3
+MDV_68,MDV,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_MV_en.mp3
+MEX_68,MEX,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_MX_es.mp3
+MHL_68,MHL,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_MH_en.mp3
+MKD_68,MKD,68,,mk,,"skipped: statement None, 2015-17 language mk",
+MLI_68,MLI,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_ML_fr.mp3
+MLT_68,MLT,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_MT_en.mp3
+MMR_68,MMR,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_MM_en.mp3
+MNE_68,MNE,68,,sr,,"skipped: statement None, 2015-17 language sr",
+MNG_68,MNG,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_MN_en.mp3
+MOZ_68,MOZ,68,,pt,,"skipped: statement None, 2015-17 language pt",
+MRT_68,MRT,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_MR_ar.mp3
+MUS_68,MUS,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_MU_en.mp3
+MWI_68,MWI,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_MW_en.mp3
+MYS_68,MYS,68,,ms,,"skipped: statement None, 2015-17 language ms",
+NAM_68,NAM,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_NA_en.mp3
+NER_68,NER,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_NE_fr.mp3
+NGA_68,NGA,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_NG_en.mp3
+NIC_68,NIC,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_NI_es.mp3
+NLD_68,NLD,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_NL_en.mp3
+NOR_68,NOR,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_NO_en.mp3
+NPL_68,NPL,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_NP_en.mp3
+NRU_68,NRU,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_NR_en.mp3
+NZL_68,NZL,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_NZ_en.mp3
+OMN_68,OMN,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_OM_ar.mp3
+PAK_68,PAK,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_PK_en.mp3
+PAN_68,PAN,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_PA_es.mp3
+PER_68,PER,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_PE_es.mp3
+PHL_68,PHL,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_PH_en.mp3
+PLW_68,PLW,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_PW_en.mp3
+PNG_68,PNG,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_PG_en.mp3
+POL_68,POL,68,,pl,,"skipped: statement None, 2015-17 language pl",
+PRK_68,PRK,68,,ko,,"skipped: statement None, 2015-17 language ko",
+PRT_68,PRT,68,,pt,,"skipped: statement None, 2015-17 language pt",
+PRY_68,PRY,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_PY_es.mp3
+QAT_68,QAT,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_QA_ar.mp3
+ROU_68,ROU,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_RO_en.mp3
+RUS_68,RUS,68,,ru,ru,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ru/68_RU_ru.mp3
+RWA_68,RWA,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_RW_en.mp3
+SDN_68,SDN,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_SD_ar.mp3
+SEN_68,SEN,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_SN_fr.mp3
+SGP_68,SGP,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_SG_en.mp3
+SLB_68,SLB,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_SB_en.mp3
+SLE_68,SLE,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_SL_en.mp3
+SLV_68,SLV,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_SV_es.mp3
+SMR_68,SMR,68,,it,,"skipped: statement None, 2015-17 language it",
+SOM_68,SOM,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_SO_en.mp3
+SRB_68,SRB,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_RS_en.mp3
+SSD_68,SSD,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_SS_en.mp3
+STP_68,STP,68,,pt,,"skipped: statement None, 2015-17 language pt",
+SUR_68,SUR,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_SR_en.mp3
+SVK_68,SVK,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_SK_en.mp3
+SVN_68,SVN,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_SI_en.mp3
+SWE_68,SWE,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_SE_en.mp3
+SWZ_68,SWZ,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_SZ_en.mp3
+SYC_68,SYC,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_SC_en.mp3
+SYR_68,SYR,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_SY_ar.mp3
+TCD_68,TCD,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_TD_fr.mp3
+TGO_68,TGO,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_TG_fr.mp3
+THA_68,THA,68,,th,,"skipped: statement None, 2015-17 language th",
+TJK_68,TJK,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_TJ_en.mp3
+TKM_68,TKM,68,,ru,ru,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ru/68_TM_ru.mp3
+TLS_68,TLS,68,,pt,,"skipped: statement None, 2015-17 language pt",
+TON_68,TON,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_TO_en.mp3
+TTO_68,TTO,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_TT_en.mp3
+TUN_68,TUN,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_TN_ar.mp3
+TUR_68,TUR,68,,tr,,"skipped: statement None, 2015-17 language tr",
+TUV_68,TUV,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_TV_en.mp3
+TZA_68,TZA,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_TZ_en.mp3
+UGA_68,UGA,68,,sw,,"skipped: statement None, 2015-17 language sw",
+UKR_68,UKR,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_UA_en.mp3
+URY_68,URY,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_UY_es.mp3
+USA_68,USA,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_US_en.mp3
+UZB_68,UZB,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_UZ_en.mp3
+VCT_68,VCT,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_VC_en.mp3
+VEN_68,VEN,68,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/es/68_VE_es.mp3
+VNM_68,VNM,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_VN_en.mp3
+VUT_68,VUT,68,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/fr/68_VU_fr.mp3
+WSM_68,WSM,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_WS_en.mp3
+YEM_68,YEM,68,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/ar/68_YE_ar.mp3
+ZAF_68,ZAF,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_ZA_en.mp3
+ZMB_68,ZMB,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_ZM_en.mp3
+ZWE_68,ZWE,68,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga68/en/68_ZW_en.mp3
+AFG_69,AFG,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_AF_en.mp3
+AGO_69,AGO,69,,pt,,"skipped: statement None, 2015-17 language pt",
+ALB_69,ALB,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_AL_en.mp3
+AND_69,AND,69,,ca,,"skipped: statement None, 2015-17 language ca",
+ARE_69,ARE,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_AE_ar.mp3
+ARG_69,ARG,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_AR_es.mp3
+ARM_69,ARM,69,,hy,,"skipped: statement None, 2015-17 language hy",
+ATG_69,ATG,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_AG_en.mp3
+AUS_69,AUS,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_AU_en.mp3
+AUT_69,AUT,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_AT_en.mp3
+AZE_69,AZE,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_AZ_en.mp3
+BDI_69,BDI,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_BI_fr.mp3
+BEL_69,BEL,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_BE_fr.mp3
+BEN_69,BEN,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_BJ_fr.mp3
+BFA_69,BFA,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_BF_fr.mp3
+BGD_69,BGD,69,,bn,,"skipped: statement None, 2015-17 language bn",
+BGR_69,BGR,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_BG_en.mp3
+BHR_69,BHR,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_BH_ar.mp3
+BHS_69,BHS,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_BS_en.mp3
+BIH_69,BIH,69,,bs,,"skipped: statement None, 2015-17 language bs",
+BLR_69,BLR,69,,ru,ru,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ru/69_BY_ru.mp3
+BLZ_69,BLZ,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_BZ_en.mp3
+BOL_69,BOL,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_BO_es.mp3
+BRA_69,BRA,69,,pt,,"skipped: statement None, 2015-17 language pt",
+BRB_69,BRB,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_BB_en.mp3
+BRN_69,BRN,69,,ms,,"skipped: statement None, 2015-17 language ms",
+BTN_69,BTN,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_BT_en.mp3
+BWA_69,BWA,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_BW_en.mp3
+CAF_69,CAF,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_CF_fr.mp3
+CAN_69,CAN,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_CA_en.mp3
+CHE_69,CHE,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_CH_fr.mp3
+CHL_69,CHL,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_CL_es.mp3
+CHN_69,CHN,69,,zh,zh,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/zh/69_CN_zh.mp3
+CIV_69,CIV,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_CI_fr.mp3
+CMR_69,CMR,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_CM_fr.mp3
+COD_69,COD,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_CD_fr.mp3
+COG_69,COG,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_CG_fr.mp3
+COL_69,COL,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_CO_es.mp3
+COM_69,COM,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_KM_fr.mp3
+CPV_69,CPV,69,,pt,,"skipped: statement None, 2015-17 language pt",
+CRI_69,CRI,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_CR_es.mp3
+CUB_69,CUB,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_CU_es.mp3
+CYP_69,CYP,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_CY_en.mp3
+CZE_69,CZE,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_CZ_en.mp3
+DEU_69,DEU,69,,de,,"skipped: statement None, 2015-17 language de",
+DMA_69,DMA,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_DM_en.mp3
+DNK_69,DNK,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_DK_en.mp3
+DOM_69,DOM,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_DO_es.mp3
+DZA_69,DZA,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_DZ_ar.mp3
+ECU_69,ECU,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_EC_es.mp3
+EGY_69,EGY,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_EG_ar.mp3
+ERI_69,ERI,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_ER_en.mp3
+ESP_69,ESP,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_ES_es.mp3
+EST_69,EST,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_EE_en.mp3
+ETH_69,ETH,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_ET_en.mp3
+FIN_69,FIN,69,,fi,,"skipped: statement None, 2015-17 language fi",
+FJI_69,FJI,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_FJ_en.mp3
+FRA_69,FRA,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_FR_fr.mp3
+FSM_69,FSM,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_FM_en.mp3
+GAB_69,GAB,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_GA_fr.mp3
+GBR_69,GBR,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_GB_en.mp3
+GEO_69,GEO,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_GE_en.mp3
+GHA_69,GHA,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_GH_en.mp3
+GIN_69,GIN,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_GN_fr.mp3
+GMB_69,GMB,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_GM_en.mp3
+GNB_69,GNB,69,,pt,,"skipped: statement None, 2015-17 language pt",
+GNQ_69,GNQ,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_GQ_es.mp3
+GRC_69,GRC,69,,el,,"skipped: statement None, 2015-17 language el",
+GRD_69,GRD,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_GD_en.mp3
+GTM_69,GTM,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_GT_es.mp3
+GUY_69,GUY,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_GY_en.mp3
+HND_69,HND,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_HN_es.mp3
+HRV_69,HRV,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_HR_en.mp3
+HTI_69,HTI,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_HT_fr.mp3
+HUN_69,HUN,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_HU_en.mp3
+IDN_69,IDN,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_ID_en.mp3
+IND_69,IND,69,,hi,,"skipped: statement None, 2015-17 language hi",
+IRL_69,IRL,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_IE_en.mp3
+IRN_69,IRN,69,,fa,,"skipped: statement None, 2015-17 language fa",
+IRQ_69,IRQ,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_IQ_ar.mp3
+ISL_69,ISL,69,,is,,"skipped: statement None, 2015-17 language is",
+ISR_69,ISR,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_IL_en.mp3
+ITA_69,ITA,69,,it,,"skipped: statement None, 2015-17 language it",
+JAM_69,JAM,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_JM_en.mp3
+JOR_69,JOR,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_JO_en.mp3
+JPN_69,JPN,69,,ja,,"skipped: statement None, 2015-17 language ja",
+KAZ_69,KAZ,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_KZ_en.mp3
+KEN_69,KEN,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_KE_en.mp3
+KGZ_69,KGZ,69,,ru,ru,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ru/69_KG_ru.mp3
+KHM_69,KHM,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_KH_en.mp3
+KIR_69,KIR,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_KI_en.mp3
+KNA_69,KNA,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_KN_en.mp3
+KOR_69,KOR,69,,ko,,"skipped: statement None, 2015-17 language ko",
+KWT_69,KWT,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_KW_ar.mp3
+LAO_69,LAO,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_LA_en.mp3
+LBN_69,LBN,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_LB_ar.mp3
+LBR_69,LBR,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_LR_en.mp3
+LBY_69,LBY,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_LY_ar.mp3
+LCA_69,LCA,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_LC_en.mp3
+LIE_69,LIE,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_LI_en.mp3
+LKA_69,LKA,69,,si,,"skipped: statement None, 2015-17 language si",
+LSO_69,LSO,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_LS_en.mp3
+LTU_69,LTU,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_LT_en.mp3
+LUX_69,LUX,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_LU_fr.mp3
+LVA_69,LVA,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_LV_en.mp3
+MAR_69,MAR,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_MA_ar.mp3
+MCO_69,MCO,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_MC_fr.mp3
+MDA_69,MDA,69,,ro,,"skipped: statement None, 2015-17 language ro",
+MDG_69,MDG,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_MG_fr.mp3
+MDV_69,MDV,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_MV_en.mp3
+MEX_69,MEX,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_MX_es.mp3
+MHL_69,MHL,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_MH_en.mp3
+MKD_69,MKD,69,,mk,,"skipped: statement None, 2015-17 language mk",
+MLI_69,MLI,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_ML_fr.mp3
+MLT_69,MLT,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_MT_en.mp3
+MMR_69,MMR,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_MM_en.mp3
+MNE_69,MNE,69,,sr,,"skipped: statement None, 2015-17 language sr",
+MNG_69,MNG,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_MN_en.mp3
+MOZ_69,MOZ,69,,pt,,"skipped: statement None, 2015-17 language pt",
+MRT_69,MRT,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_MR_ar.mp3
+MUS_69,MUS,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_MU_en.mp3
+MWI_69,MWI,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_MW_en.mp3
+MYS_69,MYS,69,,ms,,"skipped: statement None, 2015-17 language ms",
+NAM_69,NAM,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_NA_en.mp3
+NER_69,NER,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_NE_fr.mp3
+NGA_69,NGA,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_NG_en.mp3
+NIC_69,NIC,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_NI_es.mp3
+NLD_69,NLD,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_NL_en.mp3
+NOR_69,NOR,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_NO_en.mp3
+NPL_69,NPL,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_NP_en.mp3
+NRU_69,NRU,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_NR_en.mp3
+NZL_69,NZL,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_NZ_en.mp3
+OMN_69,OMN,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_OM_ar.mp3
+PAK_69,PAK,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_PK_en.mp3
+PAN_69,PAN,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_PA_es.mp3
+PER_69,PER,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_PE_es.mp3
+PHL_69,PHL,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_PH_en.mp3
+PLW_69,PLW,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_PW_en.mp3
+PNG_69,PNG,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_PG_en.mp3
+POL_69,POL,69,,pl,,"skipped: statement None, 2015-17 language pl",
+PRK_69,PRK,69,,ko,,"skipped: statement None, 2015-17 language ko",
+PRT_69,PRT,69,,pt,,"skipped: statement None, 2015-17 language pt",
+PRY_69,PRY,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_PY_es.mp3
+QAT_69,QAT,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_QA_ar.mp3
+ROU_69,ROU,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_RO_en.mp3
+RUS_69,RUS,69,,ru,ru,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ru/69_RU_ru.mp3
+RWA_69,RWA,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_RW_en.mp3
+SDN_69,SDN,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_SD_ar.mp3
+SEN_69,SEN,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_SN_fr.mp3
+SGP_69,SGP,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_SG_en.mp3
+SLB_69,SLB,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_SB_en.mp3
+SLE_69,SLE,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_SL_en.mp3
+SLV_69,SLV,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_SV_es.mp3
+SMR_69,SMR,69,,it,,"skipped: statement None, 2015-17 language it",
+SOM_69,SOM,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_SO_en.mp3
+SRB_69,SRB,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_RS_en.mp3
+SSD_69,SSD,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_SS_en.mp3
+STP_69,STP,69,,pt,,"skipped: statement None, 2015-17 language pt",
+SUR_69,SUR,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_SR_en.mp3
+SVK_69,SVK,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_SK_en.mp3
+SVN_69,SVN,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_SI_en.mp3
+SWE_69,SWE,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_SE_en.mp3
+SWZ_69,SWZ,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_SZ_en.mp3
+SYC_69,SYC,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_SC_en.mp3
+SYR_69,SYR,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_SY_ar.mp3
+TCD_69,TCD,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_TD_fr.mp3
+TGO_69,TGO,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_TG_fr.mp3
+THA_69,THA,69,,th,,"skipped: statement None, 2015-17 language th",
+TJK_69,TJK,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_TJ_en.mp3
+TKM_69,TKM,69,,ru,ru,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ru/69_TM_ru.mp3
+TLS_69,TLS,69,,pt,,"skipped: statement None, 2015-17 language pt",
+TON_69,TON,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_TO_en.mp3
+TTO_69,TTO,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_TT_en.mp3
+TUN_69,TUN,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_TN_ar.mp3
+TUR_69,TUR,69,,tr,,"skipped: statement None, 2015-17 language tr",
+TUV_69,TUV,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_TV_en.mp3
+TZA_69,TZA,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_TZ_en.mp3
+UGA_69,UGA,69,,sw,,"skipped: statement None, 2015-17 language sw",
+UKR_69,UKR,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_UA_en.mp3
+URY_69,URY,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_UY_es.mp3
+USA_69,USA,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_US_en.mp3
+UZB_69,UZB,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_UZ_en.mp3
+VCT_69,VCT,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_VC_en.mp3
+VEN_69,VEN,69,,es,es,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/es/69_VE_es.mp3
+VNM_69,VNM,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_VN_en.mp3
+VUT_69,VUT,69,,fr,fr,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/fr/69_VU_fr.mp3
+WSM_69,WSM,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_WS_en.mp3
+YEM_69,YEM,69,,ar,ar,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/ar/69_YE_ar.mp3
+ZAF_69,ZAF,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_ZA_en.mp3
+ZMB_69,ZMB,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_ZM_en.mp3
+ZWE_69,ZWE,69,,en,en,neighbour_years,https://s3.amazonaws.com/downloads.unmultimedia.org/wss/ga69/en/69_ZW_en.mp3
