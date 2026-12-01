@@ -101,6 +101,38 @@ The held-out countries (Bulgaria, Bahamas, Comoros, Iraq, Iceland, Mauritius, Ne
 
 The training setup mirrors Lab 3: every experiment is a function that returns `(model, loss_fn, optimizer)`, models are built from `nn.Sequential`, and shared training loops run them all.
 
+### Architecture
+
+```mermaid
+flowchart LR
+    subgraph ENC["Frozen encoder: all-MiniLM-L6-v2 (run once, cached)"]
+        TXT["Speech text<br/>~2,900 words"] --> CH["Sentence chunks<br/>≤150 words"] --> MP["Mean-pool + L2 norm"] --> S["Speech s<br/>384-d"]
+        RT["Resolution title,<br/>agenda, subjects"] --> R["Resolution r<br/>384-d"]
+    end
+
+    subgraph S1["Stage 1: contrastive pretraining"]
+        V["Vote record v<br/>24-d"] --> H["h: 24 → 64 → 128"]
+        G["g: 384 → 256 → 128"]
+        G --> SIM["Cosine similarity / τ<br/>B × B logits, one session per batch"]
+        H --> SIM
+        SIM --> L1["Symmetric cross-entropy"]
+    end
+
+    subgraph S2["Stage 2: vote prediction"]
+        X["Concatenate inputs x"] --> F["f: d → 256 → 64 → 1<br/>ReLU, ReLU, sigmoid"]
+        F --> P["P(Yes)"]
+        P --> L2["BCE loss<br/>threshold tuned on val macro-F1"]
+    end
+
+    S --> G
+    S -- "raw s" --> X
+    G -. "frozen g(s)" .-> X
+    R --> X
+    HIST["Last-session vote<br/>one-hot (Y / N / A / none)"] --> X
+```
+
+Each Stage 2 experiment feeds a different subset of `s` or `g(s)`, `r`, and the last-session vote into the same head `f` (see [Experiments](#experiments)).
+
 ### Frozen text encoder, small trainable heads
 
 A pretrained sentence-transformer (`all-MiniLM-L6-v2`, 384 dimensions) embeds each speech and each resolution **once**, and the embeddings are cached to disk. Speeches are split into chunks of whole sentences up to 150 words, embedded, then mean-pooled. Every experiment trains only small MLP heads on top.
@@ -217,6 +249,7 @@ Adding 2013–2014 and fixing the detected languages each moved the results by l
 | `data/` | Raw speeches and votes (tracked). `data/processed/`, `data/embeddings/` and `data/audio/` are generated and not tracked |
 | `results/` | Generated, not tracked: `baselines.csv`, `summary.csv` (Stage 2), `retrieval.csv` (Stage 1), `by_issue.csv`, one per-epoch history CSV per experiment, and `audio/`, `audio_all/`, `audio_sessions/` |
 | `report/figures/` | The four figures above |
+| `transcripts/` | AI conversation transcripts, one folder per group member (see [AI usage](#ai-usage)) |
 
 ---
 
@@ -282,10 +315,24 @@ uv run python audio_sessions.py --analyze-only                 # rerun the analy
 
 ---
 
+## AI usage
+
+Per the course AI policy, we used AI assistants as collaborators and every group member can explain any part of the code and report. Transcripts are in [`transcripts/`](transcripts/).
+
+| Member | Tool | What it was used for | Transcripts |
+|---|---|---|---|
+| Finlay McAfee | Claude | Planning the presentation and report split; drafting the Methods and Results sections of the report (LaTeX, TikZ architecture figure, bibliography); this README's architecture diagram and AI section | `transcripts/finlay/` |
+| Lucy Brodsky | _to fill in_ | _to fill in_ | `transcripts/lucy/` |
+| Zane Derrod | _to fill in_ | _to fill in_ | `transcripts/zane/` |
+
+**How AI helped:** _to fill in together: e.g. speed of drafting, debugging, learning new APIs._ All numbers in the report and README come from our own runs (`results/`), and AI-drafted text was checked against the code before use.
+
+---
+
 ## References
 
 - Baturo, A., Dasandi, N., & Mikhaylov, S. J. (2017). Understanding state preferences with text as data: Introducing the UN General Debate corpus. *Research & Politics*.
-- Jankin, S., Baturo, A., & Dasandi, N. (2024). Words to unite nations: The complete United Nations General Debate Corpus, 1946–present. *Journal of Peace Research*.
+- Jankin, S., Baturo, A., & Dasandi, N. (2025). Words to unite nations: The complete United Nations General Debate Corpus, 1946–present. *Journal of Peace Research*, 62(4), 1339–1351.
 - United Nations Dag Hammarskjöld Library. United Nations General Assembly voting data. UN Digital Library.
 - Bailey, M., Strezhnev, A., & Voeten, E. (2017). Estimating dynamic state preferences from United Nations voting data. *Journal of Conflict Resolution*.
 - Radford, A., et al. (2021). Learning transferable visual models from natural language supervision (CLIP). *ICML*.
