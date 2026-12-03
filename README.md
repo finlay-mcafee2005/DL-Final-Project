@@ -1,6 +1,7 @@
-# Predicting UN Votes from General Debate Speeches
+# Predicting UN Votes from General Debate Speeches 
 
 **COMP 395 – Deep Learning · Final Project · Occidental College**
+Lucy Brodsky, Zane Derrod, Finlay McAffee
 
 Every September, each UN member state gives a speech at the General Debate laying out what it cares about. A few months later, it casts dozens of recorded votes in the General Assembly. This project tests whether **what a country says predicts how it votes**, using a contrastive model that places speeches and votes in one shared embedding space.
 
