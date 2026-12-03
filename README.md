@@ -8,7 +8,7 @@ Every September, each UN member state gives a speech at the General Debate layin
 
 **Answer, in short:** speeches carry real information about votes. A speech finds its own country's voting record about 5× more often than chance, and contrastive pretraining makes that signal more useful for prediction. But once last session's vote is known, the speech adds nothing overall. It helps only on new resolutions with no history, where speech models reach 0.61 macro-F1 against 0.56 for history.
 
----
+--
 
 ## Results
 
