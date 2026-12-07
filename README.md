@@ -342,7 +342,14 @@ Per the course AI policy, we used AI assistants as collaborators and every group
 | Lucy Brodsky | _to fill in_ | _to fill in_ | `transcripts/lucy/` |
 | Zane Derrod | _to fill in_ | _to fill in_ | `transcripts/zane/` |
 
-**How AI helped:** _to fill in together: e.g. speed of drafting, debugging, learning new APIs._ All numbers in the report and README come from our own runs (`results/`), and AI-drafted text was checked against the code before use.
+**How AI helped:** AI mostly saved time on the engineering and writing around ideas we chose and checked ourselves:
+
+- **Data collection:** working out how to reach the UN's audio archive (per-speech floor recordings for 2015–2025, the speaker's language channel for 2013–2014) and scripting the download and measurement pipeline, which would have taken far longer by hand.
+- **Debugging and setup:** the uv environment, Apple-silicon (MPS) runs, git merges and conflicts, and data problems such as Whisper detecting the wrong language.
+- **Learning new tools quickly:** sentence-transformers, Whisper, wav2vec2 emotion models and TensorBoard.
+- **Drafting:** README sections, LaTeX and TikZ figures, and presentation slides, which we then edited.
+
+AI was also wrong at times: an early slide plan assumed a fine-tuned Transformer we never built, and a filter meant to drop the Assembly President's introductions also removed some leaders' own words. So we treated its output as a draft. All numbers in the report and README come from our own runs (`results/`), and AI-drafted text was checked against the code before use.
 
 ---
 
