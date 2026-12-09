@@ -113,9 +113,9 @@ in General Assembly votes.
  
 This project joins the UN General Debate Corpus, which contains every General Debate speech from 1946 to 2025~\cite{baturo2017,jankin2025}, with the UN General Assembly voting data, which record every Yes, No, and Abstain vote on adopted resolutions~\cite{un2025}. Each country's speech in session $t$ is paired with every vote that the country casts in session $t$, which yields 10{,}915 speeches, 824{,}409 votes, and 5{,}654 resolutions. The target is $y = 1$ for Yes and $y = 0$ for No or Abstain. Over 80\% of votes are Yes, so the classes are strongly imbalanced.
  
-The data are split by session so that no model sees the future. The training set covers 1946 to 2009 (7{,}440 speeches and 534{,}199 votes), the validation set covers 2010 to 2015 (1{,}081 speeches), and the test set covers 2016 to 2025 (1{,}801 speeches and 171{,}726 votes). Ten randomly chosen countries are withheld from training and validation entirely to test generalization beyond country identity.
+The data are split by session so that no model sees the future. The training set covers 1946 to 2009 (7{,}440 speeches and 534{,}199 votes), the validation set covers 2010 to 2015 (1{,}081 speeches and 72{,}223 votes), and the test set covers 2016 to 2025 (1{,}801 speeches and 171{,}726 votes). Ten randomly chosen countries are withheld from training and validation entirely to test generalization beyond country identity.
  
-A resolution is contested when at least 10\% of its votes are No or Abstain. Resolutions receive new symbols every year, so each is linked to its counterpart in the previous session by normalized title. A country's last-session vote is its vote on that counterpart. Of all votes, 82\% have one, and the remainder form the no-history subset. Each resolution is also tagged by keyword with up to six issue areas following Voeten's coding~\cite{bailey2017}.
+A resolution is contested when at least 10\% of its votes are No or Abstain. Resolutions receive new symbols every year, so each is linked to its counterpart in the previous session by normalized title. A country's last-session vote is its vote on that counterpart. Of all votes, 82\% have a last-session vote, and the remainder form the no-history subset. Each resolution is also tagged by keyword with up to six issue areas following Voeten's coding~\cite{bailey2017}.
  
 \subsection{Text Representation}
 \label{sec:embeddings}
@@ -188,7 +188,7 @@ All heads use PyTorch's default Kaiming-uniform initialization and the Adam opti
  
 Each condition changes a single factor relative to another. The Stage~1 variants replace ReLU with the smoother GELU activation, replace Adam with stochastic gradient descent (SGD) with momentum, lower the temperature to 0.05, or add dropout at a rate of 0.2. The Stage~2 conditions vary the inputs. Comparing \texttt{contrastive\_probe} with \texttt{probe\_no\_contrastive} tests whether pretraining helps, since the two models read the Stage~1 projection and the raw speech, respectively. Comparing \texttt{history\_mlp}, which reads only the resolution and the last-session vote, with \texttt{probe\_plus\_history} and \texttt{contrastive\_plus\_history} tests whether speeches add information once voting history is known. A \texttt{hybrid} model uses \texttt{history\_mlp} where a last-session vote exists and \texttt{contrastive\_probe} elsewhere.
  
-Four baselines set reference points. Always Yes predicts Yes for every vote, and the last-session vote baseline repeats each country's previous vote. Logistic regression is also trained on term frequency--inverse document frequency (TF-IDF) features, which weight words by how distinctive they are, after reducing those features to 128 dimensions with truncated singular value decomposition. Finally, a random forest of 200 decision trees is trained on the cached embeddings.
+Four baselines set reference points. Always Yes predicts Yes for every vote, and the last-session vote baseline repeats each country's previous vote. Logistic regression is also trained on term frequency--inverse document frequency (TF-IDF) features, which weight words by how distinctive they are. The speech and resolution features are each reduced to 128 dimensions with truncated singular value decomposition and combined with their element-wise product. Finally, a random forest of 200 decision trees is trained on the cached embeddings.
  
 \subsection{Evaluation}
 \label{sec:evaluation}
@@ -230,7 +230,7 @@ Last-session vote & 0.896 & 0.913 & 0.470 \\
 \end{tabular}
 \end{table}
  
-The baselines set a high bar. Always predicting Yes would be correct on about 82\% of votes, yet it reaches a macro-F1 of only 0.452, because it never identifies a single No vote. This gap is the reason for using macro-F1 rather than raw accuracy. Among the baselines that use only the speech, TF-IDF logistic regression reaches 0.658 and the random forest reaches 0.713. Repeating each country's last-session vote, however, reaches 0.896. This is the baseline the models must beat, and it is very high.
+The baselines span a wide range. Always predicting Yes would be correct on about 82\% of votes, yet it reaches a macro-F1 of only 0.452, because it never identifies a single No vote. This gap is the reason for using macro-F1 rather than raw accuracy. Among the baselines that do not use voting history, TF-IDF logistic regression reaches 0.658 and the random forest reaches 0.713. Repeating each country's last-session vote, however, reaches 0.896. This is the baseline the models must beat, which is a demanding standard.
  
 Using the speech alone, the MLP probe on the raw embeddings reaches 0.738, while the probe on the contrastive projection reaches 0.754. The gain appears on every subset: on contested votes, macro-F1 rises from 0.746 to 0.759, and on no-history votes it rises from 0.590 to 0.614. Both neural probes outperform the classical baselines.
  
