@@ -336,11 +336,9 @@ uv run python audio_sessions.py --analyze-only                 # rerun the analy
 
 Per the course AI policy, we used AI assistants as collaborators and every group member can explain any part of the code and report. Transcripts are in [`transcripts/`](transcripts/).
 
-| Member | Tool | What it was used for | Transcripts |
+| Group | Tool | What it was used for | Transcripts |
 |---|---|---|---|
-| Finlay McAfee | Claude | Planning the presentation and report split; drafting the Methods and Results sections of the report (LaTeX, TikZ architecture figure, bibliography); this README's architecture diagram and AI section | `transcripts/finlay/` |
-| Lucy Brodsky | _to fill in_ | _to fill in_ | `transcripts/lucy/` |
-| Zane Derrod | _to fill in_ | _to fill in_ | `transcripts/zane/` |
+| Finlay McAfee, Lucy Brodsky, Zane Derrod | Claude | Planning the presentation and report split; drafting report sections (LaTeX, TikZ architecture figure, bibliography); this README's architecture diagram and AI section; presentation slides | [`transcripts/`](transcripts/), one folder per member |
 
 **How AI helped:** AI mostly saved time on the engineering and writing around ideas we chose and checked ourselves:
 
