@@ -1,6 +1,6 @@
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
-
+ 
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
@@ -10,11 +10,11 @@
 \usepackage{url}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,fit,calc}
-
+ 
 \begin{document}
-
+ 
 \title{Predicting UN General Assembly Votes from General Debate Speeches}
-
+ 
 \author{
 \IEEEauthorblockN{Lucy Brodsky}
 \IEEEauthorblockA{\textit{Department of Computer Science} \\
@@ -31,12 +31,12 @@ Los Angeles, CA, USA}
 \textit{Occidental College}\\
 Los Angeles, CA, USA}
 }
-
+ 
 \maketitle
-
+ 
 \section{Introduction}
 \label{sec:intro}
-
+ 
 Every September, the leader or foreign minister of each UN member state
 addresses the General Assembly at the General Debate. In the same session,
 those countries cast recorded votes on resolutions covering many of the
@@ -44,14 +44,14 @@ issues raised in the speeches. Speeches cost nothing and carry no formal
 consequences, while votes are public commitments. If the two are connected,
 a speech should reveal something about how a country is about to vote. This
 project tests whether it does.
-
+ 
 The difficulty is the comparison point. Countries vote very consistently,
 and many resolutions return each session in nearly the same form, so a
 country's vote on last session's version of a resolution is already a
 strong predictor of its next vote. The useful questions are therefore
 whether a speech adds information beyond this voting history, and whether
 it helps on new resolutions that have no previous version.
-
+ 
 The model has two stages. In the first, a speech head is trained to
 match each speech with its own country's voting record, similar to how CLIP
 matches images with captions~\cite{radford2021}. In the second, a small
@@ -61,23 +61,23 @@ previous vote. These models are compared with classical baselines, tested on
 later sessions than those used for training, and evaluated on ten countries
 held out entirely to check that they do not simply memorize which country is
 which.
-
+ 
 Speeches do reveal something about how countries vote, and pretraining on
 them helps when the speech is the only input. However, a country's past
 votes are a much stronger predictor, and adding speeches to them does not
 help. Speeches are useful mainly for new resolutions, where there are no
 past votes to rely on. What countries say at the General Debate therefore
 relates to how they vote, but past behavior remains the better guide.
-
+ 
 A separate audio study asks whether the way a leader speaks relates to
 voting, not just what the leader says. Using about 2,400 General Debate
 recordings from 2013 to 2025, the study measures vocal emotion, speaking
 rate, and the sentiment of the speech text. Text sentiment is associated with dissent,
 but the voice measures are not.
-
+ 
 \section{Related Work}
 \label{sec:related}
-
+ 
 Prior work has used General Debate speeches to study countries'
 foreign policy positions. Grzyb et al.~\cite{grzyb2024} applied
 natural language processing to identify topics and semantic patterns
@@ -88,7 +88,7 @@ They found that this relationship was generally weak. This project
 examines individual votes and tests whether speech text
 improves prediction when the previous vote on a matching resolution
 is available and when no match exists.
-
+ 
 Vote prediction has also been studied in other political bodies.
 Liang et al.~\cite{liang2025} introduced UNBench, which includes a
 task for simulating votes in the UN Security Council. In the U.S.
@@ -98,35 +98,35 @@ This project adapts the contrastive objective introduced by
 Radford et al.~\cite{radford2021} to align General Debate
 speeches with country voting profiles before predicting votes on
 individual resolutions.
-
+ 
 Wagner et al.~\cite{wagner2022} found that transformer-based speech
 emotion models can use linguistic cues when estimating emotional
 valence. This finding is relevant to the audio analysis, which
 examines how vocal delivery and text sentiment relate to dissent
 in General Assembly votes.
-
+ 
 \section{Methods}
 \label{sec:methods}
-
+ 
 \subsection{Data}
 \label{sec:data}
-
+ 
 This project joins the UN General Debate Corpus, which contains every General Debate speech from 1946 to 2025~\cite{baturo2017,jankin2025}, with the UN General Assembly voting data, which record every Yes, No, and Abstain vote on adopted resolutions~\cite{un2025}. Each country's speech in session $t$ is paired with every vote that the country casts in session $t$, which yields 10{,}915 speeches, 824{,}409 votes, and 5{,}654 resolutions. The target is $y = 1$ for Yes and $y = 0$ for No or Abstain. Over 80\% of votes are Yes, so the classes are strongly imbalanced.
-
+ 
 The data are split by session so that no model sees the future. The training set covers 1946 to 2009 (7{,}440 speeches and 534{,}199 votes), the validation set covers 2010 to 2015 (1{,}081 speeches), and the test set covers 2016 to 2025 (1{,}801 speeches and 171{,}726 votes). Ten randomly chosen countries are withheld from training and validation entirely to test generalization beyond country identity.
-
+ 
 A resolution is contested when at least 10\% of its votes are No or Abstain. Resolutions receive new symbols every year, so each is linked to its counterpart in the previous session by normalized title. A country's last-session vote is its vote on that counterpart. Of all votes, 82\% have one, and the remainder form the no-history subset. Each resolution is also tagged by keyword with up to six issue areas following Voeten's coding~\cite{bailey2017}.
-
+ 
 \subsection{Text Representation}
 \label{sec:embeddings}
-
+ 
 Each text is converted into an embedding, a fixed-length vector that encodes its meaning, by the pretrained sentence encoder \texttt{all-MiniLM-L6-v2}~\cite{reimers2019}. The encoder remains frozen, meaning that its weights are never updated. Fine-tuning its twenty-two million parameters on 7{,}440 training speeches would risk severe overfitting, and freezing allows every embedding to be computed once and cached. Speeches average about 2{,}900 words, which far exceeds the encoder's 256-token limit. Each speech is therefore split into chunks of at most 150 words, and the chunk embeddings are averaged and normalized into $\mathbf{s} \in \mathbb{R}^{384}$. Each resolution's title, agenda item, and subject tags produce $\mathbf{r} \in \mathbb{R}^{384}$. Stage~1 also summarizes each country-session as a vote record $\mathbf{v} \in \mathbb{R}^{24}$, which holds the country's share of Yes, No, and Abstain votes within eight groups of resolutions.
-
+ 
 \subsection{Model}
 \label{sec:model}
-
+ 
 The model has two stages (Fig.~\ref{fig:architecture}). Stage~1 learns a speech representation by matching speeches to vote records, and Stage~2 predicts individual votes. Every trainable component is a multilayer perceptron (MLP), a stack of fully connected layers, with the rectified linear unit $\mathrm{ReLU}(x) = \max(0, x)$ as its activation.
-
+ 
 \begin{figure*}[t]
 \centering
 \resizebox{\textwidth}{!}{%
@@ -168,41 +168,41 @@ The model has two stages (Fig.~\ref{fig:architecture}). Stage~1 learns a speech 
 \caption{Architecture of the two-stage model. Gray boxes are cached inputs from the frozen sentence encoder, and blue boxes are trained MLPs. Stage~2 receives a different subset of its three inputs in each experimental condition.}
 \label{fig:architecture}
 \end{figure*}
-
+ 
 Stage~1 follows the contrastive approach of CLIP~\cite{radford2021}, which trains a model to place matching pairs close together in a shared space and mismatched pairs far apart. A speech head $g$ and a vote-record head $h$ project their inputs into a 128-dimensional space. For a batch of $B$ countries from one session, the unit-normalized projections $\mathbf{z}_i$ and $\mathbf{u}_j$ are compared as $\ell_{ij} = \mathbf{z}_i^\top \mathbf{u}_j / \tau$, where the temperature $\tau = 0.07$ controls how sharply the similarities are separated. Each speech should score highest against its own country's record, so the loss applies cross-entropy in both directions,
 \begin{equation}
 \mathcal{L}_{1} = -\frac{1}{2B} \sum_{i=1}^{B} \left[ \log \frac{e^{\ell_{ii}}}{\sum_{j} e^{\ell_{ij}}} + \log \frac{e^{\ell_{ii}}}{\sum_{j} e^{\ell_{ji}}} \right].
 \end{equation}
 Every batch holds a single session, so the mismatched records for a speech come from other countries in the same year. The model must therefore separate countries by position rather than by era.
-
+ 
 Stage~2 predicts one country's vote on one resolution. Its input $\mathbf{x}$ concatenates a subset of three components, namely the raw speech $\mathbf{s}$ or its frozen projection $g(\mathbf{s})$, the resolution $\mathbf{r}$, and the last-session vote encoded as a one-hot vector over Yes, No, Abstain, and no match. The head $f$ has hidden layers of 256 and 64 units and a sigmoid output $\hat{p} = \sigma(\mathbf{w}^\top \mathbf{a}_2 + b)$, which maps the final hidden layer $\mathbf{a}_2$ to a probability of a Yes vote. Training minimizes binary cross-entropy (BCE),
 \begin{equation}
 \mathcal{L}_{2} = -\frac{1}{N} \sum_{n=1}^{N} \left[ y_n \log \hat{p}_n + (1 - y_n) \log (1 - \hat{p}_n) \right].
 \end{equation}
 A decision threshold of 0.5 would predict Yes almost everywhere on such imbalanced data. Each model instead uses the threshold that maximizes validation macro-F1 and applies that threshold unchanged at test time.
-
+ 
 \subsection{Training and Experimental Conditions}
 \label{sec:training}
-
+ 
 All heads use PyTorch's default Kaiming-uniform initialization and the Adam optimizer, an adaptive form of gradient descent, with a learning rate of $10^{-3}$~\cite{kingma2015}. Both stages use early stopping, which halts training once a validation metric stops improving and restores the best weights. Stage~1 trains for at most 300 epochs with a patience of thirty epochs on validation loss. Stage~2 trains on batches of 1{,}024 votes for at most twenty epochs with a patience of three epochs on validation macro-F1. Every experiment is repeated with five random seeds on an Apple-silicon GPU. Each run logs its training and validation losses and its validation macro-F1 to TensorBoard, and these logs accompany the code in the project repository.
-
+ 
 Each condition changes a single factor relative to another. The Stage~1 variants replace ReLU with the smoother GELU activation, replace Adam with stochastic gradient descent (SGD) with momentum, lower the temperature to 0.05, or add dropout at a rate of 0.2. The Stage~2 conditions vary the inputs. Comparing \texttt{contrastive\_probe} with \texttt{probe\_no\_contrastive} tests whether pretraining helps, since the two models read the Stage~1 projection and the raw speech, respectively. Comparing \texttt{history\_mlp}, which reads only the resolution and the last-session vote, with \texttt{probe\_plus\_history} and \texttt{contrastive\_plus\_history} tests whether speeches add information once voting history is known. A \texttt{hybrid} model uses \texttt{history\_mlp} where a last-session vote exists and \texttt{contrastive\_probe} elsewhere.
-
+ 
 Four baselines set reference points. Always Yes predicts Yes for every vote, and the last-session vote baseline repeats each country's previous vote. Logistic regression is also trained on term frequency--inverse document frequency (TF-IDF) features, which weight words by how distinctive they are, after reducing those features to 128 dimensions with truncated singular value decomposition. Finally, a random forest of 200 decision trees is trained on the cached embeddings.
-
+ 
 \subsection{Evaluation}
 \label{sec:evaluation}
-
+ 
 The headline metric is macro-F1, the unweighted mean of the F1 scores of the two classes, where F1 is the harmonic mean of precision and recall. Macro-F1 rewards a model only when it identifies both classes well. Models are scored on all test votes, on contested votes, on the no-history subset, and by issue area. Stage~1 is scored by within-session retrieval. Top-1 and top-10 accuracy give the share of test speeches whose own vote record ranks first or within the ten closest of roughly 170 records, compared with chance rates of $1/n$ and $10/n$. Neural results are reported as the mean and standard deviation over five seeds.
-
+ 
 \section{Results}
 \label{sec:results}
-
+ 
 \subsection{Vote Prediction}
 \label{sec:res-votes}
-
-Table~\ref{tab:results} reports test macro-F1 for every model. The Always Yes baseline reaches only 0.452 despite being correct on over 80\% of votes, which confirms that raw accuracy would misrepresent performance.
-
+ 
+Each experiment changes a single factor, so that any change in the results can be attributed to that factor. All scores are test macro-F1 on the 2016 to 2025 sessions, reported for neural models as the mean $\pm$ standard deviation over five seeds. Models are scored on all votes, on contested votes, and on no-history votes, and Table~\ref{tab:results} reports every model on each subset.
+ 
 \begin{table}[t]
 \centering
 \caption{Test macro-F1 for vote prediction (2016 to 2025). Neural models report the mean $\pm$ standard deviation over five seeds. The best score in each group is shown in bold.}
@@ -229,48 +229,91 @@ Last-session vote & 0.896 & 0.913 & 0.470 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-Speeches carry substantial information about votes. Without the last-session vote, macro-F1 rises from 0.658 for TF-IDF features to 0.713 for a random forest on embeddings and 0.738 for the MLP probe. Contrastive pretraining raises the probe to 0.754, a gain of 0.013 to 0.024 across the three subsets that is roughly two to three times the seed standard deviation. A plausible explanation is that Stage~1 aligns the speech representation with issue-specific voting behavior and thereby suppresses content unrelated to voting.
-
-The last-session vote, however, dominates every speech-only model. Repeating each country's previous vote yields 0.896, and \texttt{history\_mlp} improves on this only marginally. Adding the speech lowers macro-F1 to 0.892 with raw embeddings and to 0.885 with the Stage~1 projection, and both decreases exceed the seed variation. The last-session vote already encodes a country's established position on a recurring resolution. The additional speech dimensions instead give the head more capacity to overfit, as the training curves corroborate.
-
-The no-history subset reverses this ordering. On votes without a last-session vote, the history baseline falls to the Always Yes level of 0.470, while \texttt{contrastive\_probe} reaches 0.614. Speeches are therefore most useful precisely where voting history is absent. The hybrid model was designed to exploit this complementarity, yet it scores only 0.570 on these votes. The shortfall arises because its speech threshold is tuned for overall macro-F1, which votes with a last-session vote dominate. Macro-F1 does not decompose across subsets, so the threshold that is best overall is not the best for new resolutions.
-
+ 
+The baselines set a high bar. Always predicting Yes would be correct on about 82\% of votes, yet it reaches a macro-F1 of only 0.452, because it never identifies a single No vote. This gap is the reason for using macro-F1 rather than raw accuracy. Among the baselines that use only the speech, TF-IDF logistic regression reaches 0.658 and the random forest reaches 0.713. Repeating each country's last-session vote, however, reaches 0.896. This is the baseline the models must beat, and it is very high.
+ 
+Using the speech alone, the MLP probe on the raw embeddings reaches 0.738, while the probe on the contrastive projection reaches 0.754. The gain appears on every subset: on contested votes, macro-F1 rises from 0.746 to 0.759, and on no-history votes it rises from 0.590 to 0.614. Both neural probes outperform the classical baselines.
+ 
+Adding the speech to voting history does not help. The MLP that reads only the resolution and the last-session vote reaches 0.898. Adding the raw speech lowers this to 0.892, and adding the contrastive projection lowers it further to 0.885. The hybrid model, which uses history where it exists and the speech elsewhere, reaches 0.897 overall and performs best on contested votes (0.915).
+ 
+The no-history subset reverses this ordering. On these votes, the contrastive probe reaches 0.614, while the history MLP reaches only 0.558. The last-session baseline falls to 0.470, the same as Always Yes, because with no previous vote to copy it can only predict Yes. The hybrid model reaches only 0.570 on these votes, because its threshold is tuned for overall macro-F1, which votes with a last-session vote dominate.
+ 
 \subsection{Retrieval and Training Dynamics}
 \label{sec:res-training}
-
-The reference Stage~1 model ranks a speech's own vote record first for 5.5\% of test speeches and within the ten closest for 28.9\%, roughly nine and five times the chance rates of 0.6\% and 5.6\%. A speech thus constrains its country's voting record, but only coarsely. The Stage~1 variants differ by at most about 0.02 in top-10 accuracy, a margin too small relative to seed variation to favor any configuration.
-
-Figure~\ref{fig:loss} shows that every model overfits early. Stage~1 validation loss reaches its minimum within about twenty epochs, and Stage~2 validation BCE bottoms out after two to three epochs, while training loss continues to fall in both stages. Validation macro-F1 nonetheless kept improving in several runs after validation loss began to rise, which suggests that the probabilities grow overconfident while their ordering changes little. The early divergence is consistent with the small number of distinct training speeches, which an MLP with hundreds of thousands of parameters can readily memorize.
-
+ 
+Before predicting votes, the contrastive stage was evaluated on its own by within-session retrieval (Fig.~\ref{fig:retrieval}). The reference Stage~1 model ranks a speech's own vote record first for 5.5\% of test speeches, compared with a chance rate of 0.6\%, and within the ten closest for 28.9\%, compared with 5.6\%. This is about five times the chance rate for top-10 retrieval. The Stage~1 variants (GELU, SGD, a temperature of 0.05, and dropout of 0.2) differ only slightly from the reference model, and these differences are too small relative to the seed variation to favor any configuration.
+ 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/retrieval.png}
+\caption{Stage~1 within-session retrieval for each configuration, mean $\pm$ standard deviation over five seeds. The dashed line marks chance.}
+\label{fig:retrieval}
+\end{figure}
+ 
+The training curves show that validation loss bottoms out within a few epochs while training loss keeps falling, which is the classic sign of overfitting (Fig.~\ref{fig:loss}). Early stopping keeps the weights from the epoch with the best validation score.
+ 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/loss_curves.png}
 \caption{Training and validation loss for Stage~1 and the two speech-only Stage~2 probes, with one line per seed. Validation loss rises while training loss falls, which indicates overfitting.}
 \label{fig:loss}
 \end{figure}
-
+ 
 \subsection{Issue Areas and Tone of Voice}
 \label{sec:res-issues}
-
-The informativeness of speeches varies by issue. On contested votes, \texttt{contrastive\_probe} reaches 0.83 on colonialism and 0.81 on nuclear weapons but only 0.69 on economic development. Colonialism is also the only area in which \texttt{contrastive\_plus\_history} outperforms the last-session vote baseline (0.929 versus 0.920), whereas development shows the largest shortfall (0.857 versus 0.879). Delegations tend to address colonial and nuclear questions explicitly in their speeches. Development resolutions, by contrast, span heterogeneous economic and environmental topics that a single speech embedding is unlikely to resolve.
-
-A supplementary case study tests whether tone of voice carries information beyond the text. Vocal arousal, dominance, valence, pitch, loudness, and pauses were measured on recordings of 2{,}395 speeches from 2013 to 2025 and compared with each country's share of dissenting votes using Spearman's rank correlation $\rho$. Text sentiment is the only measure with a reliable association, with $\rho = -0.13$ and a 95\% confidence interval of $[-0.22, -0.04]$. The association holds between countries but not within them over time. None of the six vocal measures correlates with dissent, so tone of voice adds no detectable information about voting within the limits of this analysis.
-
+ 
+The UN votes regularly on six main issue areas: human rights, nuclear weapons, arms control and disarmament (which covers chemical, biological, and other non-nuclear weapons), colonialism and self-determination, the Middle East, and economic development. Results were also examined by issue area to see where the model performs best (Fig.~\ref{fig:issues}). On contested votes, the speech-only model performs best on colonialism and nuclear weapons, with macro-F1 scores of 0.83 and 0.81, respectively, and worst on development, with 0.69. Colonialism is the only issue on which speech plus history outperforms the last-session vote alone, with 0.929 versus 0.920.
+ 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/by_issue.pdf}
+\caption{Test macro-F1 on contested votes by issue area.}
+\label{fig:issues}
+\end{figure}
+ 
+The audio extension analyzes recordings of 2{,}395 speeches from 2013 to 2025, the years for which usable recordings were available. Six features of the speaker's voice were measured: arousal, dominance, and valence from a speech emotion model, along with pitch, loudness, and the share of time spent pausing. Speaking rate was also measured and standardized within each language, and the sentiment of the speech text was measured for comparison. Each measure was compared with dissent, defined as the share of contested resolutions on which a country voted No or abstained, using Spearman's rank correlation $\rho$. Text sentiment is the only measure with a reliable association: countries with more negative speeches dissent more often ($\rho = -0.13$, 95\% confidence interval $[-0.22, -0.04]$). Speaking rate shows a weak positive association ($\rho = +0.07$, $[0.00, 0.15]$). For all six vocal measures, correlations range from $-0.07$ to $+0.05$, and every confidence interval includes zero. The sentiment association also holds mainly between countries: within a single country across sessions, the correlation is only $+0.04$.
+ 
 \section{Discussion}
 \label{sec:discussion}
-% Owner: Lucy. Interpret the results, state limitations, and compare with related work.
-
+ 
+\subsection{Speeches and Voting History}
+\label{sec:disc-history}
+ 
+Speeches carry information about votes. Compared with chance and with classical baselines, a country's General Debate speech is a reasonable indicator of how it will vote. However, almost all of this information is also contained in how the country voted on the same resolution in the previous session. Speeches become valuable mainly when that history is missing, as on the no-history subset (Section~\ref{sec:res-votes}).
+ 
+Several factors may explain why speeches add so little once history is known. First, the Stage~2 heads overfit: roughly 7{,}440 training speeches must support inputs of more than 500 dimensions, and validation loss begins to rise within a few epochs (Fig.~\ref{fig:loss}). Second, voting is highly stable from one session to the next, so \texttt{history\_mlp} already sits close to the ceiling that this data allows. Third, each country gives one speech per session but casts about 75 votes on average. A single speech must therefore inform many votes at once, whereas the last-session vote is already specific to the resolution in question and arrives in a form the model can use directly.
+ 
+The contrastive stage nonetheless contributes. Matching speeches to vote records yields a more useful speech representation than the raw embeddings, likely because it compresses each speech toward the content that relates to voting. Drawing each batch from a single session also forces the model to match speeches to records by policy position rather than by era, since every candidate record in a batch comes from the same year.
+ 
+\subsection{Issue Areas and Tone of Voice}
+\label{sec:disc-issues}
+ 
+The issue-area results suggest that speeches are most informative where countries state their positions explicitly. Colonialism and nuclear weapons may be discussed more directly and more consistently than other topics. Development, by contrast, is usually discussed in broadly positive and supportive language, so a speech reveals little about how a country will vote on the specific development resolutions that are contested.
+ 
+The audio case study indicates that the words of a speech relate to voting while the tone of voice does not. The association between negative sentiment and dissent also appears between countries rather than within a single country over time, which suggests that it reflects stable national positions rather than changes in rhetoric from year to year. One explanation for the null vocal result is that General Debate speeches are scripted diplomatic performances. By attending the General Assembly and delivering a speech, a representative signals openness to diplomacy, and the tone of delivery is likely shaped more by this setting than by the country's voting intentions.
+ 
+\subsection{Relation to Prior Work}
+\label{sec:disc-prior}
+ 
+These findings are consistent with Gurciullo and Mikhaylov~\cite{gurciullo2017}, who found that the relationship between speech similarity and voting similarity was generally weak. This project refines that conclusion at the level of individual votes. Speech content does predict votes well above chance, but most of that signal duplicates information already present in voting history, and it adds value mainly on resolutions that have no counterpart in the previous session.
+ 
+\subsection{Limitations and Future Work}
+\label{sec:disc-limits}
+ 
+This study has several limitations. First, the target is binary and merges No votes with abstentions, although an abstention is a weaker signal of opposition than a No vote. Second, the voting data contain only recorded votes, so resolutions adopted without a vote are absent. Third, the sentence encoder is general-purpose and frozen, and speeches delivered in other languages are analyzed through their English translations, which may lose some of the original meaning. Fourth, the model includes no country-level characteristics, such as regime type or wealth, so some of the signal attributed to speeches may instead reflect these characteristics. Finally, the emotion model used in the audio case study was trained on English speech, and all of the audio results are correlational.
+ 
+These limitations suggest directions beyond those in Section~\ref{sec:conclusion}. Treating votes as ordered categories (Yes, Abstain, No) would allow a model to separate abstentions from opposition. Stronger regularization, data augmentation, or additional training data could reduce the overfitting observed in both stages. Finally, adding country-level controls would help separate what speeches reveal from what a country's political and economic characteristics already explain.
+ 
 \section{Conclusion}
 \label{sec:conclusion}
-
+ 
 This project asked whether a country's General Debate speech predicts its votes in the same session of the UN General Assembly beyond what its voting history already predicts. A two-stage model first aligned speech embeddings with country voting records through contrastive pretraining and then predicted individual votes with a small MLP. Speeches carry real information about votes. Without any voting history, the pretrained speech probe reached a test macro-F1 of 0.754, compared with 0.658 for TF-IDF features and 0.738 for raw embeddings.
-
+ 
 Voting history nonetheless dominates in aggregate. A country's last-session vote alone reached 0.896, and adding the speech to the history model lowered macro-F1 from 0.898 to 0.885. The answer to the research question is therefore negative overall but positive where history is absent. On new resolutions with no last-session vote, the speech probe reached 0.614, whereas the history model reached only 0.558. A supplementary case study found that the words of a speech relate to dissent, while the speaker's tone of voice adds no detectable information.
-
+ 
 Two extensions follow from these findings. A hybrid model that tunes its speech threshold on new resolutions alone could capture the complementarity that the current hybrid misses. An encoder that reads a full speech, or a fine-tuned version of the current encoder, could also recover information that chunk averaging discards, although the small number of training speeches makes overfitting the principal risk.
-
+ 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
-
+ 
 \end{document}
