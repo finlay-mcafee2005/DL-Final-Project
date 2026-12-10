@@ -1,4 +1,4 @@
-# Predicting UN Votes from General Debate Speeches 
+# Predicting UN Votes from General Debate Speeches
 
 **COMP 395 – Deep Learning · Final Project · Occidental College**
 Lucy Brodsky, Zane Derrod, Finlay McAfee
@@ -9,7 +9,9 @@ Every September, each UN member state gives a speech at the General Debate layin
 
 **Answer, in short:** speeches carry real information about votes. A speech finds its own country's voting record about 5× more often than chance, and contrastive pretraining makes that signal more useful for prediction. But once last session's vote is known, the speech adds nothing overall. It helps only on new resolutions with no history, where speech models reach 0.61 macro-F1 against 0.56 for history.
 
---
+**Report:** [`report/main.pdf`](report/main.pdf) (IEEE format, LaTeX source in [`report/main.tex`](report/main.tex)).
+
+---
 
 ## Results
 
@@ -30,8 +32,8 @@ All numbers are on the test sessions (2016–2025), as mean ± standard deviatio
 | `contrastive_plus_history` | Stage 1 speech + history | 0.885 ± 0.003 | 0.906 ± 0.002 | 0.600 ± 0.005 |
 | `hybrid_history_or_speech` | history, else speech | 0.897 ± 0.002 | **0.915 ± 0.001** | 0.570 ± 0.012 |
 
-- **Contrastive pretraining helps speech-only prediction** by about 0.015 macro-F1 on every subset, roughly three standard deviations.
-- **Speech does not add to history.** Adding it lowers the overall score (0.885 vs. 0.898); the models overfit to the roughly 7,400 training speeches (see the loss curves).
+- **Contrastive pretraining helps speech-only prediction** by 0.013 to 0.024 macro-F1 on every subset, roughly two to three standard deviations.
+- **Speech does not add to history.** Adding it lowers the overall score (0.885 vs. 0.898); the models overfit to the 7,440 training speeches (see the loss curves).
 - **Speech helps where history is missing.** On votes with no matching resolution last session (about 18% of votes), speech models beat history by about 0.05.
 - **The hybrid does not capture that gain.** Its threshold is tuned for overall macro-F1, which is dominated by votes that have history.
 
@@ -88,7 +90,7 @@ Both are included in this repository. `un_data.py` joins them: 10,915 speeches w
 | Test | 2016–2025 | 1,801 | 171,726 |
 | Test, held-out countries | 2016–2025 | 100 | 9,987 |
 
-The held-out countries (Bulgaria, Bahamas, Comoros, Iraq, Iceland, Mauritius, New Zealand, Portugal, Slovenia, Yemen) never appear in training or validation, which checks that the model is not just memorising country identity.
+The held-out countries (Bulgaria, Bahamas, Comoros, Iraq, Iceland, Mauritius, New Zealand, Portugal, Slovenia, Yemen) never appear in training or validation, which checks that the model is not just memorizing country identity.
 
 **Contested votes.** Over 80% of votes are Yes. A resolution is *contested* when at least 10% of the votes cast on it were No or Abstain (58% of resolutions). Results are reported on all votes, on contested votes, and on votes with **no history**: those whose resolution has no counterpart in the previous session.
 
@@ -209,10 +211,10 @@ Before 2013 there is no usable per-speech audio: 2012 videos carry the English i
 ### Method
 
 - **Voice:** arousal, dominance and valence ([`audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim`](https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim)) over 24 sampled 10-second windows; pitch level and variation, loudness and share of pauses over the whole speech. The first 30 s and last 20 s are dropped (the Assembly President's introduction and thanks).
-- **Speaking rate:** Whisper (`large-v3-turbo`) transcribes 6 evenly spaced 30-second clips; words per second, standardised within each language, because rates are not comparable across languages.
+- **Speaking rate:** Whisper (`large-v3-turbo`) transcribes 6 evenly spaced 30-second clips; words per second, standardized within each language, because rates are not comparable across languages.
 - **Text sentiment:** [`cardiffnlp/twitter-roberta-base-sentiment-latest`](https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest) on the official English text, so every speech is scored the same way.
 - **Votes:** each country's share of No and Abstain votes on contested resolutions in the same session (dissent).
-- **Analysis:** Spearman correlations with every measure standardised within its session, pooled over all sessions with 95% confidence intervals from a bootstrap that resamples countries; also per session, on each country's average, and within country (a country's deviations from its own average).
+- **Analysis:** Spearman correlations with every measure standardized within its session, pooled over all sessions with 95% confidence intervals from a bootstrap that resamples countries; also per session, on each country's average, and within country (a country's deviations from its own average).
 - **Data checks:** Whisper's detected language was checked against each country's plausible languages ([`country_languages.json`](country_languages.json)); 90 speeches (4%) were re-detected with the larger model. Speaking rate is excluded for 24 speeches: Thai, Lao, Khmer and Burmese (written without word spaces) and rates under 0.5 words per second, where transcription failed.
 
 ### Findings (2,395 speeches)
@@ -251,7 +253,7 @@ Adding 2013–2014 and fixing the detected languages each moved the results by l
 | `data/` | Raw speeches and votes (tracked). `data/processed/`, `data/embeddings/` and `data/audio/` are generated and not tracked |
 | `results/` | Generated by the pipeline: `baselines.csv`, `summary.csv` (Stage 2), `retrieval.csv` (Stage 1), `by_issue.csv`, one per-epoch history CSV per experiment, and `audio/`, `audio_all/`, `audio_sessions/` |
 | `runs/` | TensorBoard training logs, one folder per experiment and seed (see [Training logs](#training-logs)) |
-| `report/figures/` | The four figures above |
+| `report/` | The final report: `main.pdf`, its LaTeX source `main.tex`, the bibliography `references.bib`, and `figures/` (the four figures above) |
 | `transcripts/` | AI conversation transcript links in `links.md` (see [AI usage](#ai-usage)) |
 
 ---
@@ -266,7 +268,7 @@ cd DL-Final-Project
 uv run python reproduce.py
 ```
 
-`uv run` builds the environment from `uv.lock` on first use, and `reproduce.py` runs the steps below in order, picking CUDA, MPS or CPU automatically (about 50 minutes in total). Use `--device cpu|cuda|mps` to choose a device, `--seeds 1` for a quicker single-seed check, and `--skip-tests` to skip the test suite. Each step can also be run on its own:
+`uv run` builds the environment from `uv.lock` on first use, and `reproduce.py` runs the steps below in order, picking CUDA, MPS or CPU automatically (about 25 to 50 minutes in total, depending on the machine). Use `--device cpu|cuda|mps` to choose a device, `--seeds 1` for a quicker single-seed check, and `--skip-tests` to skip the test suite. Each step can also be run on its own:
 
 ```bash
 uv run python un_data.py
@@ -328,7 +330,7 @@ uv run python audio_sessions.py --analyze-only                 # rerun the analy
 | **C: Stage 2, prediction** | Prediction head, probe and history experiments, shared training and logging code | The headline comparison against `last_session_vote` |
 | **Everyone** | Evaluation, analysis, plots, report, presentation | A clear answer to the main question |
 
-**Status:** all experiments, figures and the audio case study are done. The report is due December 8.
+**Status:** complete. All experiments, figures and the audio case study are done, and the report ([`report/main.pdf`](report/main.pdf)) and presentation were submitted in December 2026.
 
 ---
 
@@ -362,3 +364,5 @@ AI was also wrong at times: an early slide plan assumed a fine-tuned Transformer
 - Radford, A., et al. (2023). Robust speech recognition via large-scale weak supervision (Whisper). *ICML*.
 - Wagner, J., et al. (2023). Dawn of the transformer era in speech emotion recognition: Closing the valence gap. *IEEE TPAMI*.
 - United Nations. UN transcription corpus. Hugging Face, `united-nations/transcription-corpus`.
+
+The report's full bibliography is in [`report/references.bib`](report/references.bib).
